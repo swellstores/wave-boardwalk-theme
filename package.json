@@ -1,0 +1,8 @@
+{
+  "name": "boardwalk-theme",
+  "version": "1.0.0",
+  "private": true,
+  "devDependencies": {
+    "@swell/wave-theme-core": "^1.7.9"
+  }
+}

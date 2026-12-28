@@ -1,0 +1,10 @@
+{
+  "title": "Cookie banner",
+  "sections": [
+    {
+      "id": "cookie-bar",
+      "type": "cookie_bar",
+      "props": {}
+    }
+  ]
+}

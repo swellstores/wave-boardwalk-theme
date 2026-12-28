@@ -1,0 +1,20 @@
+{
+  "title": "Search suggestions",
+  "sections": [
+    {
+      "id": "suggest",
+      "type": "market_suggest",
+      "props": {
+        "products": {
+          "from": "search",
+          "limit": 6
+        },
+        "categories": {
+          "from": "top",
+          "limit": 24
+        },
+        "sellers": {}
+      }
+    }
+  ]
+}

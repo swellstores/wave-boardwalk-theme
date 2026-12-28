@@ -1,0 +1,74 @@
+{
+  "title": "Sell with us",
+  "page": {
+    "standalone": true
+  },
+  "sections": [
+    {
+      "id": "terms",
+      "type": "sell_terms",
+      "props": {
+        "layout": "page",
+        "heading": "Open a shop here",
+        "text": "You make or pick the products and ship your own orders. We bring the shoppers, take the payment and pay you.",
+        "button_label": "Apply to sell",
+        "link_label": "Already selling? Go to your shop",
+        "area_href": "/seller",
+        "terms_heading": "What it costs",
+        "sell": {},
+        "sellers": {}
+      }
+    },
+    {
+      "id": "steps",
+      "type": "how_it_goes",
+      "props": {
+        "heading": "From application to first payment",
+        "numbers": "show",
+        "steps": [
+          {
+            "title": "Apply",
+            "text": "Tell us your shop's name, where you ship from and what you sell. We read every application."
+          },
+          {
+            "title": "Set up payments",
+            "text": "Connect your bank through Stripe. It takes a few minutes, and your details stay with Stripe."
+          },
+          {
+            "title": "List your products",
+            "text": "Add them one by one, or bring them all in from a spreadsheet. Your shop gets its own page and its own flag."
+          },
+          {
+            "title": "Ship and get paid",
+            "text": "We email you when something sells. Mark it shipped with the tracking number and the payment follows."
+          }
+        ]
+      }
+    },
+    {
+      "id": "questions",
+      "type": "faq",
+      "props": {
+        "heading": "Before you apply",
+        "items": [
+          {
+            "question": "Who ships the orders?",
+            "answer": "You do, from wherever you are. The order email has the address and what to pack, and you add the tracking number from your seller area."
+          },
+          {
+            "question": "Who answers customers?",
+            "answer": "You answer questions about your own products. Messages reach your email, and your address stays private until you reply."
+          },
+          {
+            "question": "What about returns?",
+            "answer": "You write your own returns policy, and it shows on every one of your products."
+          },
+          {
+            "question": "Can I take a break?",
+            "answer": "Yes. Set your shop to away with the date you are back. Your products come down until then and your page says when you return."
+          }
+        ]
+      }
+    }
+  ]
+}

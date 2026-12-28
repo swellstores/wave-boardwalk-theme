@@ -1,0 +1,117 @@
+{
+  "title": "Home",
+  "sections": [
+    {
+      "id": "flags",
+      "type": "flag_line",
+      "props": {
+        "heading": "Many shops. One cart.",
+        "text": "Everything here is sold and shipped by the independent shop whose flag it flies. You pay once.",
+        "button_label": "Shop everything",
+        "button_href": "/products",
+        "link_label": "See all sellers",
+        "link_href": "/categories/sellers",
+        "count": "12",
+        "sellers": {}
+      }
+    },
+    {
+      "id": "departments",
+      "type": "department_index",
+      "props": {
+        "heading": "Departments",
+        "collections": {
+          "from": "top",
+          "limit": 16
+        },
+        "sellers_slug": "sellers",
+        "columns": "4"
+      }
+    },
+    {
+      "id": "new",
+      "type": "market_grid",
+      "props": {
+        "heading": "Just listed",
+        "link_label": "Everything new",
+        "link_href": "/products?sort=newest",
+        "products": {
+          "from": "all",
+          "sort": "newest",
+          "limit": 12
+        },
+        "columns": "6",
+        "sellers": {}
+      }
+    },
+    {
+      "id": "windows",
+      "type": "shop_windows",
+      "props": {
+        "heading": "Inside the shops",
+        "link_label": "All sellers",
+        "link_href": "/categories/sellers",
+        "products": {
+          "from": "all",
+          "sort": "newest",
+          "limit": 48
+        },
+        "count": "3",
+        "sellers": {}
+      }
+    },
+    {
+      "id": "how",
+      "type": "how_it_goes",
+      "props": {
+        "heading": "Buying from many sellers at once",
+        "numbers": "hide",
+        "steps": [
+          {
+            "title": "Pay once",
+            "text": "Put anything from any seller in one cart. There is one checkout and one payment."
+          },
+          {
+            "title": "Each seller ships",
+            "text": "An order from three sellers is three parcels, each with its own tracking."
+          },
+          {
+            "title": "Ask the person who knows",
+            "text": "Every listing says who sells it. Ask them anything, before you buy or after."
+          }
+        ]
+      }
+    },
+    {
+      "id": "popular",
+      "type": "market_grid",
+      "props": {
+        "heading": "Selling now",
+        "link_label": "All best sellers",
+        "link_href": "/products?sort=best_selling",
+        "products": {
+          "from": "all",
+          "sort": "best_selling",
+          "limit": 6
+        },
+        "columns": "6",
+        "sellers": {}
+      }
+    },
+    {
+      "id": "sell",
+      "type": "sell_terms",
+      "props": {
+        "layout": "band",
+        "heading": "Sell here too",
+        "text": "You ship your own orders. We bring the shoppers, take the payment and pay you.",
+        "button_label": "Apply to sell",
+        "link_label": "Already selling? Go to your shop",
+        "area_href": "/seller",
+        "terms_heading": "What it costs",
+        "sell": {},
+        "sellers": {}
+      }
+    }
+  ]
+}

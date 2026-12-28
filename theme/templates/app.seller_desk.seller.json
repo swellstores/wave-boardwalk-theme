@@ -1,0 +1,27 @@
+{
+  "title": "Seller area",
+  "hidden_groups": [
+    "header",
+    "footer"
+  ],
+  "sections": [
+    {
+      "id": "line",
+      "type": "desk_bar",
+      "props": {
+        "label": "Seller area",
+        "link_label": "Back to the store",
+        "link_href": "/"
+      }
+    },
+    {
+      "id": "body",
+      "type": "app_block",
+      "props": {
+        "app": "seller_desk",
+        "block": "seller_area",
+        "settings": {}
+      }
+    }
+  ]
+}

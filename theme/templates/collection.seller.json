@@ -1,0 +1,41 @@
+{
+  "title": "Seller's page",
+  "sections": [
+    {
+      "id": "shop",
+      "type": "seller_header",
+      "props": {
+        "collection": "current",
+        "seller": {},
+        "directory_href": "/categories/sellers"
+      }
+    },
+    {
+      "id": "products",
+      "type": "market_grid",
+      "props": {
+        "products": {
+          "from": "collection",
+          "collection": "current",
+          "limit": 40
+        },
+        "columns": "5",
+        "show_filters": "show",
+        "show_sort": "show",
+        "show_seller": "hide",
+        "sellers": {},
+        "empty_text": "Nothing for sale from this shop right now."
+      }
+    },
+    {
+      "id": "about",
+      "type": "seller_about",
+      "props": {
+        "collection": "current",
+        "seller": {},
+        "logo": "show",
+        "ask": "show"
+      }
+    }
+  ]
+}

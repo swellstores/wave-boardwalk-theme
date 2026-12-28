@@ -1,0 +1,36 @@
+{
+  "title": "Search",
+  "sections": [
+    {
+      "id": "products",
+      "type": "market_grid",
+      "props": {
+        "products": {
+          "from": "search",
+          "limit": 40
+        },
+        "columns": "5",
+        "show_filters": "show",
+        "show_sort": "show",
+        "show_seller": "show",
+        "sellers": {}
+      }
+    },
+    {
+      "id": "popular",
+      "type": "market_grid",
+      "props": {
+        "heading": "Selling now",
+        "link_label": "All products",
+        "link_href": "/products",
+        "products": {
+          "from": "all",
+          "sort": "best_selling",
+          "limit": 6
+        },
+        "columns": "6",
+        "sellers": {}
+      }
+    }
+  ]
+}

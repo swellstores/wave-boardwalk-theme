@@ -1,0 +1,25 @@
+{
+  "menus": [
+    {
+      "id": "main_menu",
+      "label": "Header",
+      "max_items": 12,
+      "child_items": {
+        "max_items": 20,
+        "child_items": {
+          "max_items": 12,
+          "child_items": false
+        }
+      }
+    },
+    {
+      "id": "footer_menu",
+      "label": "Footer",
+      "max_items": 4,
+      "child_items": {
+        "max_items": 10,
+        "child_items": false
+      }
+    }
+  ]
+}

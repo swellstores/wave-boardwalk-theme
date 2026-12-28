@@ -1,0 +1,17 @@
+{
+  "type": "footer",
+  "name": "Footer",
+  "sections": [
+    {
+      "id": "footer",
+      "type": "footer",
+      "props": {
+        "menu": "footer_menu",
+        "newsletter": "hide",
+        "background_colour": "#0c1b33",
+        "text_colour": "#ffffff",
+        "accent_colour": "#f5c400"
+      }
+    }
+  ]
+}

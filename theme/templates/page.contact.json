@@ -1,0 +1,30 @@
+{
+  "title": "Contact page",
+  "sections": [
+    {
+      "id": "content",
+      "type": "page_content",
+      "props": {
+        "page": "current",
+        "width": "wide"
+      }
+    },
+    {
+      "id": "contact",
+      "type": "contact_details",
+      "props": {
+        "heading": "Who to ask",
+        "intro": "For a product, its sizes or when it ships, ask its seller: every product has an Ask the seller link. For an order, a payment or a problem with a shop, write to us."
+      }
+    },
+    {
+      "id": "newsletter",
+      "type": "email_signup",
+      "props": {
+        "heading": "Stay in touch",
+        "text": "Sign up to get emails from us.",
+        "button_label": "Subscribe"
+      }
+    }
+  ]
+}

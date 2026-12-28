@@ -1,0 +1,32 @@
+{
+  "title": "Page not found",
+  "sections": [
+    {
+      "id": "lost",
+      "type": "lost_page",
+      "props": {
+        "text": "It may have sold, or its shop may be away or closed. Everything for sale now is one search away.",
+        "link_label": "Shop everything",
+        "link_href": "/products",
+        "second_label": "See all sellers",
+        "second_href": "/categories/sellers"
+      }
+    },
+    {
+      "id": "new",
+      "type": "market_grid",
+      "props": {
+        "heading": "Just listed",
+        "link_label": "All products",
+        "link_href": "/products",
+        "products": {
+          "from": "all",
+          "sort": "newest",
+          "limit": 6
+        },
+        "columns": "6",
+        "sellers": {}
+      }
+    }
+  ]
+}

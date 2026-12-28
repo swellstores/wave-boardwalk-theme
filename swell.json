@@ -1,0 +1,39 @@
+{
+  "id": "boardwalk",
+  "name": "Boardwalk",
+  "type": "theme",
+  "version": "1.0.0",
+  "description": "A theme for marketplaces: many sellers, one cart, one checkout",
+  "support_email": "support@swell.is",
+  "repository_url": "https://github.com/swellstores/wave-boardwalk-theme",
+  "preview_src": "assets/preview.png",
+  "preview_mobile_src": "assets/preview-mobile.png",
+  "theme": {
+    "storefront": {
+      "app": "wave"
+    },
+    "listing": {
+      "industries": [],
+      "styles": [
+        "utilitarian"
+      ],
+      "features": [
+        "filters",
+        "quick_add"
+      ],
+      "catalog_sizes": [
+        "some",
+        "lots"
+      ],
+      "best_for": "Marketplaces where independent sellers list, ship and get paid"
+    },
+    "apps": [
+      {
+        "id": "seller_desk",
+        "required": true,
+        "min_version": "1.0.0",
+        "why": "Sellers and their shops, who sells each product, applications to sell, the seller area, and paying sellers through Stripe"
+      }
+    ]
+  }
+}

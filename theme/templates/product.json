@@ -1,0 +1,94 @@
+{
+  "title": "Product",
+  "sections": [
+    {
+      "id": "listing",
+      "type": "market_product",
+      "props": {
+        "product": "current",
+        "seller": {},
+        "fit": "cover",
+        "zoom": "on click",
+        "ask": "show"
+      },
+      "blocks": [
+        {
+          "id": "product-breadcrumbs",
+          "type": "product_breadcrumbs",
+          "props": {}
+        },
+        {
+          "id": "product-title",
+          "type": "product_title",
+          "props": {}
+        },
+        {
+          "id": "product-rating",
+          "type": "product_rating",
+          "props": {}
+        },
+        {
+          "id": "product-price",
+          "type": "product_price",
+          "props": {}
+        },
+        {
+          "id": "variant-picker",
+          "type": "variant_picker",
+          "props": {}
+        },
+        {
+          "id": "purchase-options",
+          "type": "purchase_options",
+          "props": {}
+        },
+        {
+          "id": "product-quantity",
+          "type": "product_quantity",
+          "props": {}
+        },
+        {
+          "id": "add-to-cart",
+          "type": "add_to_cart",
+          "props": {}
+        },
+        {
+          "id": "product-stock",
+          "type": "product_stock",
+          "props": {}
+        },
+        {
+          "id": "product-description",
+          "type": "product_description",
+          "props": {}
+        },
+        {
+          "id": "bundle-items",
+          "type": "bundle_items",
+          "props": {}
+        },
+        {
+          "id": "listing-facts",
+          "type": "listing_facts",
+          "props": {
+            "heading": "Details"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "type": "seller_more",
+      "props": {
+        "product": "current",
+        "products": {
+          "from": "related",
+          "limit": 36
+        },
+        "count": "6",
+        "others": "show",
+        "sellers": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Departments",
+  "sections": [
+    {
+      "id": "departments",
+      "type": "department_index",
+      "props": {
+        "heading": "Departments",
+        "collections": {
+          "from": "top",
+          "limit": 16
+        },
+        "sellers_slug": "sellers",
+        "columns": "3"
+      }
+    }
+  ]
+}

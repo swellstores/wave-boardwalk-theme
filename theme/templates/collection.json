@@ -1,0 +1,30 @@
+{
+  "title": "Department",
+  "sections": [
+    {
+      "id": "department",
+      "type": "department_header",
+      "props": {
+        "collection": "current",
+        "description": "show"
+      }
+    },
+    {
+      "id": "products",
+      "type": "market_grid",
+      "props": {
+        "products": {
+          "from": "collection",
+          "collection": "current",
+          "limit": 40
+        },
+        "columns": "5",
+        "show_filters": "show",
+        "show_sort": "show",
+        "show_seller": "show",
+        "sellers": {},
+        "collection": "current"
+      }
+    }
+  ]
+}

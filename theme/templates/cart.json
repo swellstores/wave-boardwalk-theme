@@ -1,0 +1,23 @@
+{
+  "title": "Cart",
+  "sections": [
+    {
+      "id": "cart",
+      "type": "market_cart",
+      "props": {
+        "cart": "current",
+        "products": {
+          "from": "cart_products",
+          "limit": 48
+        },
+        "cross_sells": {
+          "from": "cart_cross_sells",
+          "limit": 3
+        },
+        "continue_href": "/products",
+        "show_note": "hide",
+        "sellers": {}
+      }
+    }
+  ]
+}

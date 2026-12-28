@@ -1,0 +1,34 @@
+{
+  "title": "Cart drawer",
+  "sections": [
+    {
+      "id": "head",
+      "type": "cart_drawer_head",
+      "props": {
+        "count": "show"
+      }
+    },
+    {
+      "id": "lines",
+      "type": "market_cart",
+      "props": {
+        "cart": "current",
+        "products": {
+          "from": "cart_products",
+          "limit": 48
+        },
+        "continue_href": "/products",
+        "sellers": {}
+      }
+    },
+    {
+      "id": "foot",
+      "type": "cart_summary",
+      "props": {
+        "cart": "current",
+        "show_note": "hide",
+        "note": "Shipping for every parcel is worked out at checkout."
+      }
+    }
+  ]
+}
