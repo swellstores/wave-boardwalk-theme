@@ -149,7 +149,7 @@ export default function MarketCart(p: Props) {
   // gift cards and downloads come by email: no parcel
   const posted = [...groups.values()].filter((lines) => lines.some(({ product }) => product?.type !== 'digital' && product?.type !== 'giftcard')).length;
   const messages = {
-    invalid: t('errors.try_again'), unavailable: t('cart.unavailable'), rate_limited: t('errors.rate_limited'), session_reset: t('errors.session_reset'), checkout_unavailable: t('cart.checkout_unavailable'),
+    invalid: t('errors.try_again'), unavailable: cart.unavailable ? t('cart.unavailable') : t('errors.try_again'), rate_limited: t('errors.rate_limited'), session_reset: t('errors.session_reset'), checkout_unavailable: t('cart.checkout_unavailable'),
     item_unavailable: t('cart.item_unavailable'), quantity_unavailable: t('cart.quantity_unavailable'), partial: t('cart.partial'),
   };
   const said = { coupon_invalid: t('cart.coupon_invalid'), coupon_applied: t('cart.coupon_applied'), coupon_removed: t('cart.coupon_removed'), note_saved: t('cart.note_saved') };
@@ -161,7 +161,7 @@ export default function MarketCart(p: Props) {
       <Notice id={`${anchor}-notice`} notice={cart.notice} messages={messages} />
       {items.length ? (
         <>
-          {posted > 0 ? <p className="fl-parcels">{groups.has(null) ? t('market.each_ships') : posted > 1 ? t('market.parcels', { count: posted }) : t('market.one_parcel')}</p> : null}
+          {posted > 1 || (posted > 0 && groups.has(null)) ? <p className="fl-parcels">{groups.has(null) ? t('market.each_ships') : t('market.parcels', { count: posted })}</p> : null}
           {[...groups].sort(([a], [b]) => Number(a === null) - Number(b === null)).map(([seller, list]) => {
             const shop = seller ? shops.get(seller) : undefined;
             const name = seller === null ? t('market.also_in_cart') : seller || store;

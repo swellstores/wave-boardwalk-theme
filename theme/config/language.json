@@ -41,7 +41,6 @@
       "by_letter": "Name of the letters above a long list of sellers (screen readers)",
       "no_sellers": "Sellers page before the first shop opens",
       "parcels": "Above the cart when it holds more than one seller's products; {count} parcels",
-      "one_parcel": "Above the cart when one seller ships it all",
       "also_in_cart": "Heading of products in the cart whose seller isn't known",
       "each": "After the price of one, in the cart",
       "one_payment": "Under the checkout button when the cart has several sellers",
@@ -108,7 +107,6 @@
       "one": "Your order comes in {count} parcel.",
       "other": "Your order comes in {count} parcels, one from each seller, each with its own tracking."
     },
-    "one_parcel": "One seller ships everything in your cart.",
     "each_ships": "Each seller ships its own parcel, with its own tracking.",
     "also_in_cart": "Also in your cart",
     "each": "each",
