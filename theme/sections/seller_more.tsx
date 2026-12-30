@@ -96,7 +96,7 @@ export default function SellerMore({ t, site, product, products, sellers, count 
   const row = (items: ProductData[], showSeller: boolean) => (
     <ul className="fl-cells fl-one" style={{ '--cols': n } as CSSProperties}>{items.map((p) => <li key={p.id}><ProductCell p={p} look={{ ...look, seller: showSeller }} /></li>)}</ul>
   );
-  if (!same.length && !more.length) return null;
+  if (!same.length && more.length < 2) return null; // one product is not a row
   return (
     <section style={{ padding: 'var(--uk-section-md) 0 0' }}>
       <Container>
@@ -110,7 +110,7 @@ export default function SellerMore({ t, site, product, products, sellers, count 
               {row(same, false)}
             </div>
           ) : null}
-          {more.length ? (
+          {more.length > 1 ? (
             <div>
               <div className="fl-row">
                 <Heading level={2} size="lg">{t('market.other_sellers')}</Heading>

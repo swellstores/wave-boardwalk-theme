@@ -22,7 +22,7 @@ edit('config/language.json', (d) => { for (const area of Object.values(d)) if (a
 const files = JSON.parse(readFileSync(join(ROOT, 'demo/ledger-esplanade.json'), 'utf8')).files;
 const picks = (...products) => ({ from: 'products', products });
 const departments = { from: 'collections', collections: ['clothing', 'shoes', 'bags', 'jewelry', 'scarves'] };
-const fresh = { heading: 'New this week', link_href: '/categories/new-arrivals', products: picks('bias-silk-slip-dress', 'cashmere-crewneck', 'baroque-pearl-drops', 'canvas-chore-jacket', 'leather-day-tote', 'oval-signet-ring', 'double-faced-wool-coat', 'keshi-pearl-collar') };
+const fresh = { heading: 'New this week', link_href: '/categories/new-arrivals', products: picks('velvet-wrap-dress', 'weekend-holdall', 'cable-fisherman-sweater', 'long-pearl-strand', 'essex-tall-boot', 'melton-peacoat', 'silk-wool-shawl', 'metal-mesh-purse') };
 edit('templates/categories.json', (d, s) => { s('departments').collections = departments; });
 edit('templates/home.json', (d, s) => {
   s('shops').first = { from: 'collections', collections: ['merrow', 'halloran-son', 'perle-noyer', 'ottiline'] };
@@ -34,7 +34,7 @@ edit('templates/home.json', (d, s) => {
   s('departments').collections = departments;
   Object.assign(s('sell'), { heading: 'Open your own boutique on Esplanade', sale: '400' });
 });
-edit('templates/search.json', (d, s) => { Object.assign(s('new'), { products: picks('bias-silk-slip-dress', 'canvas-chore-jacket', 'leather-day-tote', 'baroque-pearl-drops'), link_href: fresh.link_href }); });
+edit('templates/search.json', (d, s) => { Object.assign(s('new'), { products: picks('satin-midi-skirt', 'selvedge-denim-jacket', 'drawstring-bucket-bag', 'salt-diamond-ring'), link_href: fresh.link_href }); });
 edit('templates/not-found.json', (d, s) => { Object.assign(s('new'), fresh); });
 const r = spawnSync('npx', ['-y', '@swell/cli@latest', 'app', 'push', '-y', ...process.argv.slice(2)], { cwd: copy, encoding: 'utf8' });
 const out = `${r.stdout}${r.stderr}`;

@@ -109,14 +109,6 @@ type Shops = Map<string, Shop>;
 type Look = { t: Translate; site?: SiteInfo; shops?: Shops; seller: boolean; level: 2 | 3; sizes: string };
 const soldBy = (p: ProductData) => (Array.isArray(p.attributes) ? p.attributes : []).find((a) => a?.id === 'sold_by')?.values?.[0]?.trim() || '';
 const shopsOf = (data: unknown): Shops => new Map(openShops(data).map((s) => [s.name, s]));
-// Which product takes two columns: one with a second photo, under the first row, that leaves no hole in its row and isn't
-// alone in it; else one in the first row; -1 for none.
-function widest(items: ProductData[], n: number): number {
-  const two = (x: ProductData) => x.images?.length > 1;
-  const under = items.findIndex((x, i) => i >= n && two(x) && i % n < n - 1 && (i % n > 0 || i < items.length - 1));
-  return under >= 0 ? under : items.findIndex((x, i) => i < n - 1 && two(x));
-}
-
 // wide: a cell two columns across, which shows the product's second photo
 function ProductCell({ p, look, priority = false, eager = false, wide = false }: { p: ProductData; look: Look; priority?: boolean; eager?: boolean; wide?: boolean }) {
   const { t, site, shops } = look;
@@ -146,6 +138,14 @@ function ProductCell({ p, look, priority = false, eager = false, wide = false }:
   );
 }
 // end of card
+
+// Which product takes two columns: one with a second photo, under the first row, that leaves no hole in its row and isn't
+// alone in it; else one in the first row; -1 for none.
+function widest(items: ProductData[], n: number): number {
+  const two = (x: ProductData) => x.images?.length > 1;
+  const under = items.findIndex((x, i) => i >= n && two(x) && i % n < n - 1 && (i % n > 0 || i < items.length - 1));
+  return under >= 0 ? under : items.findIndex((x, i) => i < n - 1 && two(x));
+}
 
 type Props = {
   t: Translate; site?: SiteInfo; heading?: string; link_label?: string; link_href?: string; products?: ProductList | null; sellers?: unknown; columns?: string;
@@ -262,7 +262,7 @@ export default function MarketGrid(p: Props) {
         ) : null}
         {main && (items.length || chosen) ? (
           <div className={line ? 'fl-bar fl-ruled' : 'fl-bar'}>
-            <p role="status">{search ? null : total}</p>
+            {search ? null : <p role="status">{total}</p>}
             {beside ? <a className="fl-open" href={`#${panel}`}>{t('filter.button')}{chosen ? ` (${chosen})` : ''}</a> : null}
             {inLine ? <ul aria-label={inLine.label}>{inLine.options.map((o) => ({ ...o, to: at(o.url, id) })).map((o) => <li key={o.value}><a href={o.to.url} rel="nofollow" aria-current={o.selected ? 'true' : undefined}>{o.selected ? <span className="uk-visually-hidden">{`${t('filter.remove')} `}</span> : null}{o.label}</a></li>)}</ul> : null}
             {p.show_sort !== 'hide' && items.length > 1 ? <Sort list={list} id={id} labels={sort} /> : null}

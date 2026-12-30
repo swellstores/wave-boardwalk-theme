@@ -62,7 +62,9 @@ const sizeOf = (b) => {
 const upload = (id) => once('files', id, async () => {
   const [set, name] = id.split('/');
   const bytes = readFileSync(set === 'local' ? join(HERE, 'photos', `${name}.webp`) : join(PHOTOS, `${set}-demo`, 'images', `${name}.webp`));
-  const f = await api('post', '/:files', { data: { $base64: bytes.toString('base64') }, content_type: 'image/webp', filename: `${name.replace('product__', '').replace('__', '-')}.webp` });
+  // now and then an upload is refused for no reason of its own
+  const post = (body, tries = 4) => api('post', '/:files', body).catch(async (e) => { if (!tries) throw e; console.log('again', id); await wait(1500); return post(body, tries - 1); });
+  const f = await post({ data: { $base64: bytes.toString('base64') }, content_type: 'image/webp', filename: `${name.replace('product__', '').replace('__', '-')}.webp` });
   return { id: f.id, url: f.url, content_type: f.content_type, length: f.length, md5: f.md5, filename: f.filename, ...sizeOf(bytes) };
 });
 
