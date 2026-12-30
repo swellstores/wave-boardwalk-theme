@@ -14,7 +14,7 @@ const HERE = new URL('.', import.meta.url).pathname;
 const named = process.argv.indexOf('--ledger');
 if (named > 0 && !process.argv.includes('--remove')) throw new Error('--ledger is only for --remove');
 const LEDGER = join(HERE, named > 0 ? process.argv[named + 1] : 'ledger-esplanade.json');
-const PHOTOS = '/Users/eric/swell-apps/wave/dev/results/demo';
+const PHOTOS = join(HERE, '../../wave/dev/results/demo'); // the other themes' demo photos, in Wave's checkout next to this one
 const TAG = 'boardwalk-esplanade';
 const tmp = mkdtempSync(join(tmpdir(), 'boardwalk-'));
 const ledger = existsSync(LEDGER) ? JSON.parse(readFileSync(LEDGER, 'utf8')) : { attributes: {}, categories: {}, files: {}, sellers: {}, pages: {}, products: {} };
