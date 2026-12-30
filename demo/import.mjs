@@ -1,6 +1,6 @@
-// Puts the demo marketplace into the swell-apps store's TEST environment, and takes it out again.
+// Puts the demo marketplace into a store's TEST environment (swell-apps, or see store.mjs), and takes it out again.
 //   node demo/import.mjs            makes what is missing (safe to run again)
-//   node demo/import.mjs --remove   deletes exactly what demo/ledger-esplanade.json says it made
+//   node demo/import.mjs --remove   deletes exactly what the store's ledger in demo/ says it made
 //   (--ledger ledger.json --remove takes out the first demo, Roadstead)
 // Sellers are written straight to Seller Desk's model, already approved: an application would email the store's administrators.
 import { execFile } from 'node:child_process';
@@ -9,11 +9,12 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { randomBytes } from 'node:crypto';
 import * as catalog from './catalog.mjs';
+import { FRONT, LEDGER as OWN } from './store.mjs';
 
 const HERE = new URL('.', import.meta.url).pathname;
 const named = process.argv.indexOf('--ledger');
 if (named > 0 && !process.argv.includes('--remove')) throw new Error('--ledger is only for --remove');
-const LEDGER = join(HERE, named > 0 ? process.argv[named + 1] : 'ledger-esplanade.json');
+const LEDGER = join(HERE, named > 0 ? process.argv[named + 1] : OWN);
 const PHOTOS = join(HERE, '../../wave/dev/results/demo'); // the other themes' demo photos, in Wave's checkout next to this one
 const TAG = 'boardwalk-esplanade';
 const tmp = mkdtempSync(join(tmpdir(), 'boardwalk-'));
@@ -41,9 +42,6 @@ const once = async (kind, key, make) => {
   return ledger[kind][key];
 };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-
-const store = (await run(['whoami'])).match(/^- .*?, (\S+) \(current\)/m)?.[1];
-if (store !== 'swell-apps') throw new Error(`The current store is ${store}, not swell-apps`);
 
 if (process.argv.includes('--remove')) {
   for (const [kind, path] of [['products', '/products'], ['pages', '/content/pages'], ['sellers', '/apps/seller_desk/sellers'], ['categories', '/categories'], ['attributes', '/attributes'], ['files', '/:files']]) {
@@ -143,6 +141,5 @@ for (const s of catalog.sellers.filter((x) => x.away)) {
   await wait(15000);
   await api('put', `/apps/seller_desk/sellers/${ledger.sellers[s.name].id}`, { status: 'away', away_until: s.away.until, away_message: s.away.message });
 }
-const FRONT = 'naCj8l0n';
 await api('put', `/:storefronts/${FRONT}/configs/menus`, { $set: { values: { menus: catalog.menus } } });
 console.log('done');
