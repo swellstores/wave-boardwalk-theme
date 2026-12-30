@@ -35,8 +35,8 @@ export const styles = `
 & .fl-look li a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 & .fl-look li small { grid-column: 1 / -1; font-size: inherit; color: var(--uk-color-text-muted); }
 & .fl-pick { position: relative; justify-self: start; margin-top: 4px; }
-& .fl-pick select { appearance: none; max-width: 100%; height: 32px; padding: 0 22px 0 0; border: 0; border-bottom: 1px solid var(--uk-color-line-strong); border-radius: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
-& .fl-pick svg { position: absolute; top: 13px; right: 3px; width: 11px; height: 7px; pointer-events: none; }
+& .fl-pick select { appearance: none; max-width: 100%; height: 32px; padding: 0; padding-inline-end: 22px; border: 0; border-bottom: 1px solid var(--uk-color-line-strong); border-radius: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+& .fl-pick svg { position: absolute; top: 13px; inset-inline-end: 3px; width: 11px; height: 7px; pointer-events: none; }
 & .fl-look .uk-price { font-weight: 400; justify-content: flex-end; }
 & .fl-look .uk-button { width: 100%; font-weight: 500; }
 @media (max-width: 1000px) {

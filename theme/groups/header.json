@@ -3,6 +3,11 @@
   "name": "Header",
   "sections": [
     {
+      "id": "announcement",
+      "type": "announcement",
+      "props": {}
+    },
+    {
       "id": "masthead",
       "type": "market_header",
       "props": {

@@ -23,7 +23,7 @@ export const schema = {
 
 export const styles = `
 & .fl-steps { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
-& .fl-steps > li { padding: 14px 24px 0 0; border-top: 1px solid var(--uk-color-ink); }
+& .fl-steps > li { padding-block-start: 14px; padding-inline-end: 24px; border-top: 1px solid var(--uk-color-ink); }
 & .fl-steps b { display: block; margin-bottom: 44px; font-weight: 400; color: var(--uk-color-text-muted); font-variant-numeric: tabular-nums; }
 & .fl-steps .uk-heading { margin: 0 0 6px; font: 500 15px/1.5 var(--uk-font-body); letter-spacing: 0; }
 & .fl-steps p { margin: 0; max-width: 38ch; white-space: pre-line; }

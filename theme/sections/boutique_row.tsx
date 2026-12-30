@@ -60,10 +60,13 @@ export default function BoutiqueRow({ t, first, count, sellers, products, ...col
   const items = Array.isArray(products?.items) ? products.items : [];
   // a shop's photo: a product's second one, which shows it worn or in use and is as tall as its place here; else the
   // shop's own wide one, cropped; else a product's first
-  const shops = [...new Set([...picked, ...open])]
+  const known = [...new Set([...picked, ...open])]
     .map((s) => ({ ...s, of: items.find((p) => soldBy(p) === s.name && p.images?.[1])?.images[1] ?? (s.photo ? null : items.find((p) => soldBy(p) === s.name && p.image)?.image) ?? null }))
-    .filter((s) => s.photo || s.of)
-    .slice(0, n);
+    .filter((s) => s.photo || s.of);
+  // the editor's sample shops sell none of the store's products: there, the shops the products name, each photo a link
+  // to its product
+  const named = items.flatMap((p, i) => (soldBy(p) && p.image && items.findIndex((o) => soldBy(o) === soldBy(p)) === i ? [{ name: soldBy(p), slug: p.id, url: p.url, sells: '', photo: '', of: p.images?.[1] ?? p.image }] : []));
+  const shops = (known.length > 1 ? known : named).slice(0, n);
   if (shops.length < 2) return null;
   const sizes = `(max-width: 900px) 78vw, ${Math.round(100 / shops.length)}vw`;
   return (

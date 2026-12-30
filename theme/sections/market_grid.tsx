@@ -63,7 +63,7 @@ export const styles = `
 & .fl-aside { display: grid; gap: 30px; }
 & .fl-aside b { display: block; margin-bottom: 8px; font-weight: 500; }
 & .fl-opts { margin: 0; padding: 0; list-style: none; max-height: 392px; overflow-y: auto; scrollbar-width: thin; }
-& .fl-opts a { display: flex; justify-content: space-between; gap: 12px; padding: 4px 2px 4px 0; text-decoration: none; }
+& .fl-opts a { display: flex; justify-content: space-between; gap: 12px; padding-block: 4px; padding-inline-end: 2px; text-decoration: none; }
 & .fl-opts a > span:first-child { min-width: 0; overflow-wrap: anywhere; }
 & .fl-opts a > span:last-child:not(:first-child) { color: var(--uk-color-text-muted); font-variant-numeric: tabular-nums; }
 & .fl-price-form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }

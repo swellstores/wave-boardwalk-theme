@@ -5,6 +5,7 @@
   "version": "1.0.0",
   "description": "A theme for marketplaces: many sellers, one cart, one checkout",
   "support_email": "support@swell.is",
+  "documentation_url": "https://developers.swell.is/app-guides/wave",
   "repository_url": "https://github.com/swellstores/wave-boardwalk-theme",
   "preview_src": "assets/preview.png",
   "preview_mobile_src": "assets/preview-mobile.png",

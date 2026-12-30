@@ -16,7 +16,7 @@ rmSync(copy, { recursive: true, force: true });
 cpSync(join(ROOT, 'app'), copy, { recursive: true });
 cpSync(join(ROOT, '.swellrc'), join(copy, '.swellrc'));
 const edit = (file, fn) => { const p = join(copy, 'theme', file); const d = JSON.parse(readFileSync(p, 'utf8')); fn(d, (id) => d.sections.find((s) => s.id === id).props); writeFileSync(p, `${JSON.stringify(d, null, 2)}\n`); };
-edit('config/settings.json', (d) => { d.brand.store_name = 'Esplanade'; });
+edit('config/settings.json', (d) => { Object.assign(d.brand, { store_name: 'Esplanade', announcement: { text: 'New boutiques open every month', link_label: 'Open yours', link_url: '/pages/sell' } }); });
 // the demo calls its cart a bag, as a merchant would in Store text
 edit('config/language.json', (d) => { for (const area of Object.values(d)) if (area && typeof area === 'object') for (const [k, v] of Object.entries(area)) if (!k.startsWith('$') && /\bcart\b/i.test(JSON.stringify(v))) area[k] = JSON.parse(JSON.stringify(v).replace(/\bcart\b/g, 'bag').replace(/\bCart\b/g, 'Bag')); });
 const files = JSON.parse(readFileSync(join(ROOT, 'demo/ledger-esplanade.json'), 'utf8')).files;

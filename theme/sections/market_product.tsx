@@ -86,6 +86,7 @@ export const styles = `
   & .fl-buy { padding: 20px var(--uk-gutter) 0; }
   & .fl-buy .uk-heading { font-size: 26px; }
 }
+@media (max-width: 1000px) { & .fl-pics > li:only-child { height: auto; min-height: 0; aspect-ratio: auto; } & .fl-pics > li:only-child img { position: static; height: auto; max-height: 150vw; } }
 `;
 
 type Shop = {

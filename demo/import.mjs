@@ -85,6 +85,7 @@ for (const [sort, [slug, name, parent, description]] of catalog.departments.entr
 
 const sellersRoot = (await api('get', '/categories?where[slug]=sellers&fields=id&limit=1')).results[0]?.id;
 if (!sellersRoot) throw new Error('Seller Desk has not made its Sellers category yet');
+await api('put', `/categories/${sellersRoot}`, { name: 'Shops' }); // the menu's word for it
 for (const s of [...catalog.sellers].reverse()) {
   const slug = s.name.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   await once('sellers', s.name, async () => {
