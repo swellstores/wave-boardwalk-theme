@@ -15,17 +15,19 @@
     "listing": {
       "industries": [],
       "styles": [
-        "utilitarian"
+        "refined",
+        "editorial"
       ],
       "features": [
         "filters",
-        "quick_add"
+        "quick_add",
+        "shop_the_look"
       ],
       "catalog_sizes": [
         "some",
         "lots"
       ],
-      "best_for": "Marketplaces where independent sellers list, ship and get paid"
+      "best_for": "Marketplaces where independent shops sell, ship and get paid"
     },
     "apps": [
       {
