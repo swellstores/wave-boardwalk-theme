@@ -2,17 +2,66 @@
   "title": "Home",
   "sections": [
     {
-      "id": "flags",
-      "type": "flag_line",
+      "id": "shops",
+      "type": "boutique_row",
       "props": {
-        "heading": "Many shops. One cart.",
-        "text": "Everything here is sold and shipped by the independent shop whose flag it flies. You pay once.",
-        "button_label": "Shop everything",
-        "button_href": "/products",
-        "link_label": "See all sellers",
-        "link_href": "/categories/sellers",
-        "count": "12",
+        "count": "4",
+        "sellers": {},
+        "products": {
+          "from": "all",
+          "sort": "newest",
+          "limit": 48
+        }
+      }
+    },
+    {
+      "id": "opening",
+      "type": "opening_line",
+      "props": {
+        "heading": "Independent shops, one bag.",
+        "text": "Each shop makes, packs and sends its own pieces. You pay once.",
+        "link_label": "See every shop",
+        "link_href": "/categories/sellers"
+      }
+    },
+    {
+      "id": "new",
+      "type": "fresh_picks",
+      "props": {
+        "heading": "New this week",
+        "link_label": "Everything new",
+        "link_href": "/products?sort=newest",
+        "products": {
+          "from": "all",
+          "sort": "newest",
+          "limit": 8
+        },
         "sellers": {}
+      }
+    },
+    {
+      "id": "directory",
+      "type": "sellers_directory",
+      "props": {
+        "heading": "The shops",
+        "order": "by name",
+        "count": "12",
+        "all_label": "See every shop",
+        "all_href": "/categories/sellers",
+        "sellers": {}
+      }
+    },
+    {
+      "id": "look",
+      "type": "one_look",
+      "props": {
+        "heading": "One look, several shops",
+        "products": {
+          "from": "all",
+          "sort": "best_selling",
+          "limit": 4
+        },
+        "show_button": "show"
       }
     },
     {
@@ -22,80 +71,10 @@
         "heading": "Departments",
         "collections": {
           "from": "top",
-          "limit": 16
-        },
-        "sellers_slug": "sellers",
-        "columns": "4"
-      }
-    },
-    {
-      "id": "new",
-      "type": "market_grid",
-      "props": {
-        "heading": "Just listed",
-        "link_label": "Everything new",
-        "link_href": "/products?sort=newest",
-        "products": {
-          "from": "all",
-          "sort": "newest",
-          "limit": 12
-        },
-        "columns": "6",
-        "sellers": {}
-      }
-    },
-    {
-      "id": "windows",
-      "type": "shop_windows",
-      "props": {
-        "heading": "Inside the shops",
-        "link_label": "All sellers",
-        "link_href": "/categories/sellers",
-        "products": {
-          "from": "all",
-          "sort": "newest",
-          "limit": 48
-        },
-        "count": "3",
-        "sellers": {}
-      }
-    },
-    {
-      "id": "how",
-      "type": "how_it_goes",
-      "props": {
-        "heading": "Buying from many sellers at once",
-        "numbers": "hide",
-        "steps": [
-          {
-            "title": "Pay once",
-            "text": "Put anything from any seller in one cart. There is one checkout and one payment."
-          },
-          {
-            "title": "Each seller ships",
-            "text": "An order from three sellers is three parcels, each with its own tracking."
-          },
-          {
-            "title": "Ask the person who knows",
-            "text": "Every listing says who sells it. Ask them anything, before you buy or after."
-          }
-        ]
-      }
-    },
-    {
-      "id": "popular",
-      "type": "market_grid",
-      "props": {
-        "heading": "Selling now",
-        "link_label": "All best sellers",
-        "link_href": "/products?sort=best_selling",
-        "products": {
-          "from": "all",
-          "sort": "best_selling",
           "limit": 6
         },
-        "columns": "6",
-        "sellers": {}
+        "sellers_slug": "sellers",
+        "columns": "5"
       }
     },
     {
@@ -103,14 +82,14 @@
       "type": "sell_terms",
       "props": {
         "layout": "band",
-        "heading": "Sell here too",
-        "text": "You ship your own orders. We bring the shoppers, take the payment and pay you.",
-        "button_label": "Apply to sell",
+        "heading": "Open your own shop here",
+        "text": "You make the pieces and send your own orders. We bring the shoppers, take the payment and pay you.",
+        "button_label": "How selling works",
         "link_label": "Already selling? Go to your shop",
         "area_href": "/seller",
-        "terms_heading": "What it costs",
-        "sell": {},
-        "sellers": {}
+        "page_href": "/pages/sell",
+        "sale": "100",
+        "sell": {}
       }
     }
   ]

@@ -8,23 +8,22 @@
         "text": "It may have sold, or its shop may be away or closed. Everything for sale now is one search away.",
         "link_label": "Shop everything",
         "link_href": "/products",
-        "second_label": "See all sellers",
+        "second_label": "See every shop",
         "second_href": "/categories/sellers"
       }
     },
     {
       "id": "new",
-      "type": "market_grid",
+      "type": "fresh_picks",
       "props": {
-        "heading": "Just listed",
-        "link_label": "All products",
-        "link_href": "/products",
+        "heading": "New this week",
+        "link_label": "Everything new",
+        "link_href": "/products?sort=newest",
         "products": {
           "from": "all",
           "sort": "newest",
-          "limit": 6
+          "limit": 8
         },
-        "columns": "6",
         "sellers": {}
       }
     }

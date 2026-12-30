@@ -6,7 +6,7 @@
       "type": "sellers_directory",
       "props": {
         "collection": "current",
-        "text": "Each flag is one independent shop. It packs and ships its own orders, and answers for them.",
+        "text": "Each shop packs and sends its own orders, and answers for them.",
         "order": "by name",
         "sell_label": "Open a shop here",
         "sell_href": "/pages/sell",

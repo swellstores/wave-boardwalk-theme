@@ -1,17 +1,16 @@
 import type { SiteInfo, Translate } from 'ui-kit';
 import { ConsentBanner, consentLabels } from 'ui-kit';
 
-// The cookie banner: one low bar along the bottom, in ink rather than signal red, so it never competes with the page's
+// The cookie banner: one low bar along the bottom, quiet enough that it never competes with the page's
 // own button. What it asks and when it shows stay the platform's.
 export const schema = { label: 'Cookie banner', fields: [] } as const;
 
 export const styles = `
-& .uk-consent { --uk-color-accent: var(--uk-color-ink); }
-& .uk-consent-bar { width: 100%; justify-content: center; gap: 12px 40px; padding: 14px var(--uk-gutter); border: 0; border-top: 2px solid var(--uk-color-ink); border-radius: 0; box-shadow: none; }
+& .uk-consent-bar { width: 100%; justify-content: center; gap: 12px 40px; padding: 14px var(--uk-gutter); border: 0; border-top: 1px solid var(--uk-color-ink); border-radius: 0; box-shadow: none; }
 & .uk-consent-copy { flex: 1 1 420px; max-width: 800px; }
-& .uk-consent-title { margin: 0 0 2px; font-size: 19px; }
+& .uk-consent-title { margin: 0 0 2px; font: 500 15px/1.5 var(--uk-font-body); }
 & .uk-consent-actions { gap: 8px; }
-& .uk-consent-actions .uk-button { min-height: 44px; padding: 0 18px; font-size: 15px; }
+& .uk-consent-actions .uk-button { min-height: 44px; padding: 0 18px; font-size: 15px; font-weight: 500; }
 & .uk-consent-actions [data-consent="edit"] { border-color: transparent; background: transparent; text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 599px) {
   & .uk-consent-bar { padding: 12px var(--uk-gutter) 8px; gap: 10px; }

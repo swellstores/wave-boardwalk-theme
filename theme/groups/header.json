@@ -3,20 +3,12 @@
   "name": "Header",
   "sections": [
     {
-      "id": "top-line",
-      "type": "utility_bar",
-      "props": {
-        "text": "Independent sellers, one checkout",
-        "sell_label": "Sell with us",
-        "sell_href": "/pages/sell"
-      }
-    },
-    {
       "id": "masthead",
       "type": "market_header",
       "props": {
         "menu": "main_menu",
-        "search_label": "Search every seller"
+        "name_case": "capitals",
+        "search_label": "Search every shop"
       }
     }
   ]

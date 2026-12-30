@@ -16,10 +16,10 @@
         "products": {
           "from": "collection",
           "collection": "current",
-          "limit": 40
+          "limit": 36
         },
-        "columns": "5",
-        "show_filters": "show",
+        "columns": "4",
+        "show_filters": "beside",
         "show_sort": "show",
         "show_seller": "show",
         "sellers": {},

@@ -13,11 +13,6 @@
       },
       "blocks": [
         {
-          "id": "product-breadcrumbs",
-          "type": "product_breadcrumbs",
-          "props": {}
-        },
-        {
           "id": "product-title",
           "type": "product_title",
           "props": {}
@@ -40,11 +35,6 @@
         {
           "id": "purchase-options",
           "type": "purchase_options",
-          "props": {}
-        },
-        {
-          "id": "product-quantity",
-          "type": "product_quantity",
           "props": {}
         },
         {
@@ -85,7 +75,7 @@
           "from": "related",
           "limit": 36
         },
-        "count": "6",
+        "count": "4",
         "others": "show",
         "sellers": {}
       }

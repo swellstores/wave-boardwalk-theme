@@ -15,8 +15,10 @@ export const schema = {
 } as const;
 
 export const styles = `
-& .fl-tell { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 32px 44px; padding: 32px 0; border-top: 2px solid var(--uk-color-ink); }
-& .fl-tell .uk-heading { margin: 0 0 10px; }
+& .fl-tell { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 32px 16px; padding: 18px 0 0; border-top: 1px solid var(--uk-color-ink); }
+& .fl-tell .uk-heading { margin: 0 0 8px; font: 500 15px/1.5 var(--uk-font-body); letter-spacing: 0; }
+& .fl-tell > div { max-width: 46ch; }
+& .fl-tell .uk-button { font-weight: 500; }
 & .fl-tell p { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
 & .fl-tell form { display: grid; gap: 12px; }
 `;
@@ -43,7 +45,7 @@ export default function SellerAbout({ t, site, collection, seller, logo, ask }: 
   const asks = ask !== 'hide' && site?.store.accounts !== 'disabled' && !!page;
   if (!shown.length && !asks) return null;
   return (
-    <section style={{ padding: '0 0 16px' }}>
+    <section style={{ padding: 'var(--uk-section-md) 0 0' }}>
       <Container>
         <div className="fl-tell">
           {shown.map(([title, body]) => <div key={title}><Heading level={2} size="sm">{title}</Heading>{body}</div>)}

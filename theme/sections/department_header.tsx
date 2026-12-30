@@ -14,12 +14,12 @@ export const schema = {
 } as const;
 
 export const styles = `
-& .fl-dept { padding: 16px 0 26px; }
-& .fl-dept .uk-heading { margin: 10px 0 0; }
-& .fl-dept ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
-& .fl-dept ul a { display: inline-flex; align-items: center; min-height: 38px; padding: 4px 14px; border: 1px solid var(--uk-color-outline); font-weight: 600; font-size: 16px; text-decoration: none; }
-& .fl-dept ul a:hover { background: var(--uk-color-ink); border-color: var(--uk-color-ink); color: var(--uk-color-bg); }
-@media (max-width: 600px) { & .fl-dept ul { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--uk-gutter)); padding: 3px var(--uk-gutter); scrollbar-width: none; } & .fl-dept li { flex: none; } }
+& .fl-dept { padding: 24px 0 44px; }
+& .fl-dept .uk-heading { margin: 28px 0 0; font-weight: 300; letter-spacing: -.035em; }
+& .fl-dept ul { display: flex; flex-wrap: wrap; gap: 4px 26px; margin: 18px 0 0; padding: 0; list-style: none; }
+& .fl-dept ul a { display: inline-block; padding: 6px 0 2px; border-bottom: 1px solid transparent; text-decoration: none; }
+& .fl-dept ul a:hover { border-color: currentColor; }
+@media (max-width: 700px) { & .fl-dept { padding: 16px 0 28px; } & .fl-dept .uk-heading { margin-top: 20px; } & .fl-dept ul { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--uk-gutter)); padding: 0 var(--uk-gutter); scrollbar-width: none; } & .fl-dept li { flex: none; } }
 `;
 
 type Props = { t: Translate; site?: SiteInfo; collection?: CollectionData | null; description?: string; background_colour?: string; text_colour?: string };
@@ -34,7 +34,7 @@ export default function DepartmentHeader({ t, site, collection, description, ...
       <Container>
         <Breadcrumbs items={[home ? { name: home, url: '/' } : null, it.parent, { name: it.name, url: it.url }]} label={t('navigation.breadcrumb')} />
         <Heading level={own ? 1 : 2} size="xl">{it.name}</Heading>
-        {description !== 'hide' && it.description.length ? <div style={{ maxWidth: 720, marginTop: 10, color: 'var(--uk-color-text-muted)' }}><RichText value={it.description} /></div> : null}
+        {description !== 'hide' && it.description.length ? <div style={{ maxWidth: '52ch', marginTop: 14 }}><RichText value={it.description} /></div> : null}
         {it.children.length && it.count !== 0 ? <nav aria-label={t('collection.subcategories')}><ul>{it.children.map((c) => <li key={c.url}><a href={c.url}>{c.name}</a></li>)}</ul></nav> : null}
       </Container>
     </section>

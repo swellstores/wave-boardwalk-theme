@@ -3,14 +3,12 @@
   "name": "Footer",
   "sections": [
     {
-      "id": "footer",
-      "type": "footer",
+      "id": "small-print",
+      "type": "market_footer",
       "props": {
         "menu": "footer_menu",
-        "newsletter": "hide",
-        "background_colour": "#0c1b33",
-        "text_colour": "#ffffff",
-        "accent_colour": "#f5c400"
+        "name_case": "capitals",
+        "show_payments": "hide"
       }
     }
   ]

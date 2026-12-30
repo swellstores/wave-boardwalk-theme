@@ -1,166 +1,189 @@
-// Roadstead: the marketplace Boardwalk's preview shows. Invented shops and products, nobody real. Photos are the ones made
-// for the other theme demos (wave/dev/results/demo/<set>-demo/images), named here as "<set>/<file>".
+// Esplanade: the marketplace Boardwalk's preview shows. Invented shops and products, nobody real. Photos are the ones made
+// for the other theme demos (wave/dev/results/demo/<set>-demo/images), named here as "<set>/<file>"; "local/<file>" is in
+// demo/photos.
 // Product: [slug, name, price, department, photos, facts, description, extra]
-export const store = { name: 'Roadstead' };
+export const store = { name: 'Esplanade' };
 
+const L = (...names) => names.map((n) => `liseron/product__${n}`);
+const C = (...names) => names.map((n) => `cuffwell/product__${n}`);
+const N = (...names) => names.map((n) => `night-garage/product__${n}`);
+
+// [slug, name, parent, description]
 export const departments = [
-  ['lighting', 'Lighting', null, 'Lamps, pendants and bulbs, wired and tested by the people who sell them.'],
-  ['kitchen-table', 'Kitchen & Table', null, 'What you cook, pour and eat from.'],
-  ['cups-plates', 'Cups & plates', 'kitchen-table', ''],
-  ['coffee', 'Coffee', 'kitchen-table', ''],
-  ['desk-paper', 'Desk & Paper', null, 'Pens, ink, journals and good paper.'],
-  ['linen-blankets', 'Linen & Blankets', null, 'Woven, washed and hemmed by hand or on small looms.'],
-  ['outdoors', 'Outdoors', null, 'Packs, layers and camp things that get repaired, not replaced.'],
-  ['packs-bags', 'Packs & bags', 'outdoors', ''],
-  ['layers', 'Layers', 'outdoors', ''],
-  ['prints', 'Prints', null, 'Printed in small runs, signed on the back.'],
-  ['vases-plants', 'Vases & Plants', null, ''],
-  ['toys-games', 'Toys & Games', null, 'Wood, wool and paper. Nothing needs charging.'],
+  ['clothing', 'Clothing', null, ''],
+  ['coats-jackets', 'Coats & jackets', 'clothing', ''],
+  ['dresses-skirts', 'Dresses & skirts', 'clothing', ''],
+  ['knitwear', 'Knitwear', 'clothing', ''],
+  ['shirts-tees', 'Shirts & tees', 'clothing', ''],
+  ['trousers-denim', 'Trousers & denim', 'clothing', ''],
+  ['shoes', 'Shoes', null, ''],
+  ['bags', 'Bags', null, ''],
+  ['jewelry', 'Jewelry', null, ''],
+  ['scarves', 'Scarves', null, ''],
 ];
 export const departmentPhotos = {
-  lighting: 'saltbarrow/product__halo-arc-floor-lamp__2', 'kitchen-table': 'palewick/product__stoneware-dinner-plate__2', 'desk-paper': 'quillhart/product__cotton-letter-set__2', 'linen-blankets': 'palewick/product__washed-linen-throw__2',
-  outdoors: 'fellreach/product__traverse-28-daypack__2', prints: 'wrackline/product__breakwater-at-dawn__1', 'vases-plants': 'wrackline/product__shoreline-vase-tall__1', 'toys-games': 'wobbly-wren/product__rainbow-stacking-tower__1',
-  'cups-plates': 'palewick/product__everyday-mug__1', coffee: 'wrenfold/product__pour-over-starter-set__1', 'packs-bags': 'fellreach/product__rolltop-duffel-40__1', layers: 'fellreach/product__fell-ribbed-beanie__1',
+  clothing: 'liseron/product__cashmere-crewneck__2', 'coats-jackets': 'liseron/product__double-faced-wool-coat__2', 'dresses-skirts': 'liseron/product__bias-silk-slip-dress__2', knitwear: 'liseron/product__cashmere-crewneck__1',
+  'shirts-tees': 'cuffwell/product__classic-oxford__2', 'trousers-denim': 'liseron/product__straight-leg-selvedge-jeans__1', shoes: 'local/ankle-boot', bags: 'liseron/product__leather-day-tote__2', jewelry: 'liseron/product__baroque-pearl-drops__2', scarves: 'liseron/product__cashmere-wrap-scarf__1',
 };
 
-const lamp = (m, bulb) => ({ material: m, bulb });
+// care goes after the description: as an attribute it would be a filter too
+const cloth = (material, care) => ({ material, care });
+const metal = (m, more) => ({ metal: m, ...more });
+const sizes = (...v) => ({ options: ['Size', v.map((x) => [x, 0])] });
+const XS = sizes('XS', 'S', 'M', 'L', 'XL');
+const NUM = sizes('0', '2', '4', '6', '8', '10');
+const SHOE = sizes('6', '7', '8', '9', '10');
+const RING = sizes('5', '6', '7', '8');
+
 export const sellers = [
   {
-    name: 'Halyard Electric', ships_from: 'Duluth, Minnesota', handling_days: 2, banner: 'saltbarrow/product__halo-arc-floor-lamp__2',
-    about: 'We are two electricians and a metal spinner in a former ship chandler\'s shop on Canal Park.\n\nEvery lamp is wired here, tested for an hour and packed by whoever built it. If a switch fails in ten years, send it back and we will fit a new one.',
-    shipping_policy: 'Lamps leave within two days in double boxes, tracked. Floor lamps go in two parcels.', returns_policy: 'Thirty days, unused, in the box it came in. We pay the return if it arrived damaged.',
+    name: 'Merrow', specialty: 'Coats and tailoring', ships_from: 'Portland, Maine', handling_days: 2, banner: 'liseron/category__winter-edit',
+    about: 'Coats and tailoring, cut in small runs on Commercial Street since 2011.\n\nWe work in wool from three mills and line almost nothing, so you can see how a thing is made. Buttons are horn, sewn by hand, with a spare inside the pocket.',
+    shipping_policy: 'Coats travel on a hanger in a box you can use again. Everything leaves within two days, tracked.', returns_policy: 'Within thirty days, unworn. We pay the return on exchanges.',
     products: [
-      ['arc-desk-lamp', 'Arc desk lamp', 128, 'lighting', ['ohmstead/product__arc-led-desk-lamp__1', 'ohmstead/product__arc-led-desk-lamp__2'], lamp('Powder-coated steel', 'LED, built in'), 'A long arm that stays where you put it, over a weighted base small enough for a crowded desk. Three warm settings, from reading to winding down.', { stock: 14 }],
-      ['linen-column-lamp', 'Linen column floor lamp', 189, 'lighting', ['ohmstead/product__column-floor-lamp-linen__1', 'ohmstead/product__column-floor-lamp-linen__2'], lamp('Linen, birch', 'E26, not included'), 'A tall, quiet column that lights a corner evenly. The shade is one piece of linen, sewn on and replaceable.', { sale: 149, stock: 6 }],
-      ['reach-floor-lamp', 'Reach arc floor lamp', 245, 'lighting', ['ohmstead/product__reach-arc-floor-lamp__1'], lamp('Brushed steel', 'E26, not included'), 'Reaches over a sofa from behind it. The base weighs eighteen pounds, so it stays put when someone leans on it.', { stock: 3 }],
-      ['pivot-task-lamp', 'Pivot task lamp', 96, 'lighting', ['ohmstead/product__pivot-task-lamp-wireless-charging__1'], lamp('Aluminum', 'LED, built in'), 'Turns at the base, the elbow and the head, with a pad under the arm that charges a phone while you work.', { stock: 22 }],
-      ['globe-filament-bulb', 'Globe filament bulb', 12, 'lighting', ['ohmstead/product__g25-globe-filament-bulb__1', 'ohmstead/product__g25-globe-filament-bulb__2'], lamp('Glass', 'E26, 7 watt'), 'A big, clear globe with a warm filament that dims without humming.', { stock: 180, options: ['Pack', [['One bulb', 0], ['Pack of four', 30], ['Case of twelve', 96]]] }],
-      ['buoy-pendant', 'Buoy glass pendant', 164, 'lighting', ['saltbarrow/product__buoy-glass-pendant__1'], lamp('Blown glass, brass', 'E26, not included'), 'Blown in a mold made from a net float. Each one has a slightly different green.', { stock: 5 }],
-      ['dune-table-lamp', 'Dune ceramic table lamp', 142, 'lighting', ['saltbarrow/product__dune-ceramic-table-lamp__1'], lamp('Stoneware, linen', 'E26, not included'), 'A rough, sandy base under a plain shade. Low enough for a bedside table.', { stock: 0 }],
-      ['rattan-pendant', 'Lantern rattan pendant', 118, 'lighting', ['saltbarrow/product__lantern-rattan-pendant__1'], lamp('Rattan', 'E26, not included'), 'Woven over a frame by a basket maker two doors down. It throws a net of shadow across the ceiling.', { stock: 9 }],
+      ['double-faced-wool-coat', 'Double-faced wool coat', 980, 'coats-jackets', L('double-faced-wool-coat__1', 'double-faced-wool-coat__2').concat('liseron/home__hero-1'), cloth('Wool', 'Brush, air, dry clean once a year'), 'Two layers of wool woven as one, so there is no lining and nothing to hide. Falls to mid-calf and closes with a belt.', { stock: 18, ...XS }],
+      ['soft-shoulder-blazer', 'Soft-shoulder blazer', 640, 'coats-jackets', L('soft-shoulder-blazer__1'), cloth('Wool', 'Dry clean'), 'A jacket with no padding at all. The shoulder is shaped by the cloth and by pressing, which takes most of a day.', { stock: 15, ...NUM }],
+      ['wide-leg-wool-trousers', 'Wide-leg wool trousers', 340, 'trousers-denim', L('wide-leg-wool-trousers__1'), cloth('Wool', 'Dry clean'), 'High in the waist, pleated twice and long enough to hem. In charcoal flannel that holds its line.', { stock: 24, ...NUM }],
+      ['pleated-wool-skirt', 'Pleated wool skirt', 390, 'dresses-skirts', L('pleated-wool-midi-skirt__1'), cloth('Wool', 'Dry clean'), 'Knife pleats, pressed in once and stitched at the hip so they stay where they were put.', { stock: 12, ...NUM }],
+      ['wool-overshirt', 'Wool overshirt', 290, 'coats-jackets', C('wool-overshirt__1', 'wool-overshirt__2'), cloth('Wool', 'Hand wash, cold'), 'Heavy enough to be the coat in October, light enough to go under one in January.', { stock: 20, ...XS }],
     ],
   },
   {
-    name: 'Second Kiln', ships_from: 'Asheville, North Carolina', handling_days: 4, banner: null,
-    about: 'Stoneware from one gas kiln and one wood kiln. The second kiln is where the glazes get interesting.\n\nWe throw in the morning and fire on Thursdays.',
-    shipping_policy: 'Packed in paper and shredded card, never plastic. Out within four days of your order.', returns_policy: 'If it breaks on the way, send a photo and we make you another. Otherwise returns within fourteen days.',
+    name: 'Maison Orlette', specialty: 'Dresses and silk', ships_from: 'Newport, Rhode Island', handling_days: 3, banner: 'liseron/home__look-2',
+    about: 'Silk, cut on the bias, by two sisters in an attic with very good light.\n\nEach dress is hung for three days before we hem it, so it drops with us and not with you.',
+    shipping_policy: 'Each piece is hemmed after you order, so allow three days.', returns_policy: 'Within twenty-one days, unworn, with the ribbon still on.',
     products: [
-      ['everyday-mug', 'Everyday mug', 34, 'cups-plates', ['palewick/product__everyday-mug__1', 'palewick/product__everyday-mug__2'], { material: 'Stoneware', holds: '12 oz', care: 'Dishwasher safe' }, 'The one you reach for. A wide handle, a thin lip and a foot that doesn\'t scratch the table.', { stock: 46 }],
-      ['dinner-plate', 'Dinner plate', 42, 'cups-plates', ['palewick/product__stoneware-dinner-plate__1', 'palewick/product__stoneware-dinner-plate__2'], { material: 'Stoneware', care: 'Dishwasher safe' }, 'Eleven inches, with a low rim that keeps sauce where it belongs. Stacks flat.', { stock: 60, options: ['Set', [['One plate', 0], ['Set of four', 114]]] }],
-      ['side-plate', 'Side plate', 28, 'cups-plates', ['palewick/product__stoneware-side-plate__1'], { material: 'Stoneware', care: 'Dishwasher safe' }, 'For toast, for cake, for the egg you didn\'t plan on.', { stock: 38 }],
-      ['low-bowl', 'Low bowl', 36, 'cups-plates', ['palewick/product__low-bowl__1'], { material: 'Stoneware', care: 'Dishwasher safe' }, 'Shallow enough for pasta, deep enough for soup.', { stock: 24 }],
-      ['milk-pitcher', 'Milk pitcher', 48, 'cups-plates', ['palewick/product__milk-pitcher__1'], { material: 'Stoneware', holds: '16 oz' }, 'Pours without a drip. We tested nine spouts to get there.', { stock: 11 }],
-      ['oval-platter', 'Oval platter', 78, 'cups-plates', ['palewick/product__oval-platter__1'], { material: 'Stoneware', care: 'Wash by hand' }, 'Holds a roast chicken and the potatoes around it.', { sale: 62, stock: 7 }],
-      ['moon-jar', 'Ash glaze moon jar', 320, 'vases-plants', ['wrackline/product__ash-glaze-moon-jar__1', 'wrackline/product__ash-glaze-moon-jar__2'], { material: 'Stoneware', care: 'Holds water' }, 'Two bowls joined at the waist and glazed with ash from our own stove. One of each firing, so the next will not match.', { stock: 1 }],
-      ['small-dishes', 'Three small dishes', 45, 'cups-plates', ['wrackline/product__small-dishes-set-of-three__1'], { material: 'Stoneware', care: 'Dishwasher safe' }, 'Salt, olives, the pits.', { stock: 19 }],
-      ['rock-pool-bowl', 'Rock pool bowl', 95, 'cups-plates', ['wrackline/product__rock-pool-bowl__1', 'wrackline/product__rock-pool-bowl__2'], { material: 'Stoneware', care: 'Wash by hand' }, 'A glaze that pools blue in the middle and breaks brown at the edge. Every bowl settles its own way.', { stock: 4 }],
+      ['bias-silk-slip-dress', 'Bias silk slip dress', 420, 'dresses-skirts', L('bias-silk-slip-dress__2', 'bias-silk-slip-dress__1'), cloth('Silk', 'Hand wash, cold'), 'Cut on the bias from a single width of silk, with straps you can shorten. It skims, and it moves when you do.', { stock: 15, ...XS }],
+      ['charmeuse-blouse', 'Charmeuse blouse', 310, 'shirts-tees', L('silk-charmeuse-blouse__1'), cloth('Silk', 'Hand wash, cold'), 'A small stand collar and a full sleeve, in burgundy silk with the shine on the outside.', { stock: 10, ...XS }],
+      ['wool-crepe-column-dress', 'Wool crepe column dress', 560, 'dresses-skirts', L('wool-crepe-column-dress__1'), cloth('Wool', 'Dry clean'), 'One long line from shoulder to ankle. No zip: it goes on over the head and stays put.', { stock: 10, ...XS }],
     ],
   },
   {
-    name: 'Ostrander Paper', ships_from: 'Troy, New York', handling_days: 1, banner: 'quillhart/product__cotton-letter-set__2',
-    about: 'A three-person bindery and pen counter in an old collar factory.\n\nWe cut, fold and sew everything with our name on it. The pens we choose, clean and ink before they leave.',
-    shipping_policy: 'Flat things go flat, with board on both sides. Same day if you order before noon.', returns_policy: 'Sixty days on anything you haven\'t written in.',
+    name: 'Halloran & Son', specialty: 'Shoes and boots', ships_from: 'Lynn, Massachusetts', handling_days: 2, banner: 'liseron/post__journal__the-winter-edit-on-the-coast',
+    about: 'Third generation, same building. Lynn made shoes for the whole country once, and we never stopped.\n\nEvery pair is welted, so it can be resoled. Send them back to us and we will do it.',
+    shipping_policy: 'Boxed and out the door in two days.', returns_policy: 'Within thirty days, worn indoors only. Exchanges for size are free.',
     products: [
-      ['cotton-letter-set', 'Cotton letter set', 32, 'desk-paper', ['quillhart/product__cotton-letter-set__1', 'quillhart/product__cotton-letter-set__2'], { material: 'Cotton paper', sheets: '20 sheets, 10 envelopes' }, 'Heavy, toothy paper that makes people write back.', { stock: 70 }],
-      ['clothbound-journal', 'Clothbound journal', 28, 'desk-paper', ['quillhart/product__everyday-clothbound-journal__1', 'quillhart/product__everyday-clothbound-journal__2'], { material: 'Book cloth, paper', sheets: '192 pages' }, 'Sewn, not glued, so it opens flat at any page and stays there.', { stock: 52, options: ['Ruling', [['Plain', 0], ['Ruled', 0], ['Dot grid', 0]]] }],
-      ['brass-fountain-pen', 'Ledger brass fountain pen', 88, 'desk-paper', ['quillhart/product__ledger-brass-fountain-pen__1', 'quillhart/product__ledger-brass-fountain-pen__2'], { material: 'Brass', nib: 'Steel' }, 'A slim, heavy pen that darkens where you hold it. Takes standard cartridges or the converter in the box.', { stock: 16, options: ['Nib', [['Fine', 0], ['Medium', 0], ['Broad', 4]]] }],
-      ['bottled-ink', 'Bottled ink', 18, 'desk-paper', ['quillhart/product__bottled-ink__1'], { holds: '50 ml' }, 'A blue-black that dries in the time it takes to turn the page.', { stock: 90 }],
-      ['cedar-pencils', 'Cedar pencils, box of twelve', 16, 'desk-paper', ['quillhart/product__cedar-pencils__1'], { material: 'Cedar' }, 'Soft, dark and unpainted, so they smell like a pencil should.', { stock: 120 }],
-      ['wax-seal-kit', 'Brass wax seal kit', 42, 'desk-paper', ['quillhart/product__brass-wax-seal-kit__1'], { material: 'Brass, beech' }, 'A plain seal, two sticks of wax and a spoon to melt them in.', { stock: 13 }],
-      ['pocket-notebooks', 'Pocket notebooks, set of three', 14, 'desk-paper', ['quillhart/product__pocket-notebook-trio__1'], { material: 'Paper', sheets: '48 pages each' }, 'Fits the back pocket and survives it.', { sale: 11, stock: 200 }],
-      ['leather-journal', 'Refillable leather journal', 74, 'desk-paper', ['quillhart/product__refillable-leather-journal__1', 'quillhart/product__refillable-leather-journal__2'], { material: 'Leather', sheets: '144 pages' }, 'One cover for life; the paper inside comes out and goes back in.', { stock: 8 }],
+      ['beam-ankle-boot', 'Beam ankle boot', 495, 'shoes', ['local/ankle-boot-pair', 'local/ankle-boot'], cloth('Leather', 'Wipe, then cream'), 'A plain boot in waxed calf with a side zip and a low stacked heel. It looks better in its third winter than its first.', { stock: 15, ...SHOE }],
+      ['sutton-heeled-boot', 'Sutton heeled boot', 520, 'shoes', ['local/heeled-boot'], cloth('Suede', 'Brush when dry'), 'Black suede over a block heel you can walk on sand in, since we tried.', { stock: 10, ...SHOE }],
+      ['nahant-ballet-flat', 'Nahant ballet flat', 285, 'shoes', ['local/ballet-flat'], cloth('Leather', 'Wipe, then cream'), 'A soft flat with a real leather sole and a bow small enough to forget about.', { stock: 20, ...SHOE }],
     ],
   },
   {
-    name: 'Kettle & Crank', ships_from: 'Portland, Oregon', handling_days: 1, banner: 'wrenfold/product__pour-over-starter-set__2',
-    about: 'We roast on Mondays and Wednesdays and spend the other days taking grinders apart.\n\nIf it makes coffee and we would not keep it on our own counter, it is not here.',
-    shipping_policy: 'Coffee ships the day after it\'s roasted. Everything else the same day.', returns_policy: 'Gear: thirty days, even if you used it. Coffee: tell us what was wrong and we will send another bag.',
+    name: 'Ottiline', specialty: 'Leather bags', ships_from: 'Hudson, New York', handling_days: 1, banner: 'liseron/category__bags-accessories',
+    about: 'A bag shop with one workbench. We cut, stitch and edge every piece here, and sign the inside.',
+    shipping_policy: 'Out the next morning, in a cotton bag.', returns_policy: 'Within thirty days, unused. Repairs are free for as long as we are here.',
     products: [
-      ['gooseneck-kettle', 'Gooseneck kettle', 95, 'coffee', ['ohmstead/product__gooseneck-kettle-variable-temperature__1', 'ohmstead/product__gooseneck-kettle-variable-temperature__2'], { material: 'Stainless steel', holds: '1 liter' }, 'Holds a temperature to the degree and pours a line as thin as a pencil.', { stock: 27 }],
-      ['burr-grinder', 'Conical burr grinder', 149, 'coffee', ['ohmstead/product__conical-burr-grinder__1'], { material: 'Steel burrs' }, 'Forty steps from espresso to French press. The burrs lift out with one turn, and we sell the parts.', { sale: 129, stock: 12 }],
-      ['pour-over-set', 'Pour-over starter set', 58, 'coffee', ['wrenfold/product__pour-over-starter-set__1', 'wrenfold/product__pour-over-starter-set__2'], { material: 'Ceramic, glass' }, 'A dripper, a server, forty papers and a card that tells you how much and how long.', { stock: 21 }],
-      ['ceramic-dripper', 'Ceramic dripper', 26, 'coffee', ['wrenfold/product__ceramic-dripper__1'], { material: 'Ceramic' }, 'Ribs on the inside keep the paper off the wall, so it drains at the same speed every time.', { stock: 40 }],
-      ['house-espresso', 'House espresso', 19, 'coffee', ['wrenfold/product__house-espresso__1'], { roast: 'Medium dark' }, 'Cocoa, toasted sugar, a little orange peel. Good with milk and better without.', { stock: 80, options: ['Bag', [['12 oz', 0], ['2 lb', 24], ['5 lb', 66]]] }],
-      ['guji-natural', 'Guji natural', 23, 'coffee', ['wrenfold/product__guji-natural__1', 'wrenfold/product__guji-natural__2'], { roast: 'Light' }, 'Dried in the fruit, so it tastes of blueberry and black tea.', { stock: 34 }],
-      ['precision-tamper', 'Precision tamper', 54, 'coffee', ['saltrow/product__precision-tamper-58__1'], { material: 'Stainless steel, walnut' }, 'Fifty-eight millimeters, flat as a table, heavy enough to do the work.', { stock: 17 }],
-      ['knock-box', 'Knock box', 32, 'coffee', ['saltrow/product__knock-box__1'], { material: 'Steel, rubber' }, 'Somewhere to hit.', { stock: 25 }],
+      ['leather-day-tote', 'Leather day tote', 590, 'bags', L('leather-day-tote__1', 'leather-day-tote__2').concat('liseron/category__bags-accessories'), cloth('Leather', 'Cream twice a year'), 'One piece of oxblood leather, folded and stitched at the sides. Fits a laptop and a loaf of bread.', { stock: 7 }],
+      ['canvas-market-bag', 'Canvas market bag', 95, 'bags', N('heavy-canvas-tote__1'), cloth('Canvas', 'Machine wash, cold'), 'The bag we carry to the train. Heavy canvas, long handles, nothing printed on it.', { stock: 40 }],
     ],
   },
   {
-    name: 'Birch Narrows Linen and Wool Weavers\' Cooperative', ships_from: 'Marquette, Michigan', handling_days: 5, banner: 'palewick/product__washed-linen-tablecloth__2',
-    about: 'Eleven weavers share four looms and one very long table.\n\nThe linen is grown in Normandy and woven here. The wool comes from sheep we could introduce you to.',
-    shipping_policy: 'We hem to order, so give us five days. Free thread for mending goes in every parcel.', returns_policy: 'Thirty days, unwashed. If a hem goes in the first year we sew it back.',
+    name: 'Perle Noyer', specialty: 'Pearls and gold', ships_from: 'Charleston, South Carolina', handling_days: 2, banner: 'liseron/home__hero-2',
+    about: 'Pearls the round ones leave behind. We buy baroque and keshi pearls by the handful, sort them on a linen cloth and let the shape decide what each becomes.',
+    shipping_policy: 'Insured and signed for, within two days.', returns_policy: 'Within thirty days, unworn. Earrings can only be exchanged.',
     products: [
-      ['linen-napkins', 'Washed linen napkins, set of four', 48, 'linen-blankets', ['palewick/product__washed-linen-napkins__1', 'palewick/product__washed-linen-napkins__2'], { material: 'Linen', care: 'Machine wash' }, 'Washed three times before you get them, so they start soft.', { stock: 33 }],
-      ['linen-tablecloth', 'Washed linen tablecloth', 138, 'linen-blankets', ['palewick/product__washed-linen-tablecloth__1', 'palewick/product__washed-linen-tablecloth__2'], { material: 'Linen', care: 'Machine wash' }, 'Falls in soft folds and never asks for an iron.', { stock: 18, options: ['Size', [['Seats four', 0], ['Seats six', 32], ['Seats ten', 78]]] }],
-      ['linen-throw', 'Washed linen throw', 124, 'linen-blankets', ['palewick/product__washed-linen-throw__1', 'palewick/product__washed-linen-throw__2'], { material: 'Linen', care: 'Machine wash' }, 'Cool in July, warm enough in October.', { sale: 98, stock: 9 }],
-      ['tea-towels', 'Linen tea towels, pair', 26, 'linen-blankets', ['palewick/product__linen-tea-towels__1'], { material: 'Linen', care: 'Machine wash' }, 'They dry glasses without leaving a trace of themselves.', { stock: 64 }],
-      ['waffle-towel', 'Waffle bath towel', 44, 'linen-blankets', ['palewick/product__waffle-towel__1', 'palewick/product__waffle-towel__2'], { material: 'Cotton, linen', care: 'Machine wash' }, 'Dries you, then dries itself by the time you need it again.', { stock: 41 }],
-      ['lambswool-throw', 'Fold lambswool throw', 156, 'linen-blankets', ['saltbarrow/product__fold-lambswool-throw__1'], { material: 'Lambswool', care: 'Air it, don\'t wash it' }, 'A double weave with a different color on each side.', { stock: 6 }],
-      ['wool-rug', 'Shoal wool rug', 420, 'linen-blankets', ['saltbarrow/product__shoal-wool-rug__1'], { material: 'Wool', care: 'Vacuum' }, 'Four weeks on the big loom. Undyed, in the colors the sheep were.', { stock: 2, options: ['Size', [['5 × 8 ft', 0], ['6 × 9 ft', 160]]] }],
+      ['baroque-pearl-drops', 'Baroque pearl drops', 240, 'jewelry', L('baroque-pearl-drops__1', 'baroque-pearl-drops__2'), metal('Gold', { stone: 'Baroque pearl' }), 'Two pearls that nearly match, on plain gold wires. Yours will be a slightly different pair.', { stock: 9 }],
+      ['keshi-pearl-collar', 'Keshi pearl collar', 540, 'jewelry', L('keshi-pearl-collar__1', 'keshi-pearl-collar__2'), metal('Gold', { stone: 'Keshi pearl' }), 'Small, uneven pearls strung close, so they sit flat and catch the light all the way round.', { stock: 4 }],
+      ['mother-of-pearl-pendant', 'Mother-of-pearl pendant', 310, 'jewelry', L('mother-of-pearl-pendant__1'), metal('Gold', { stone: 'Mother-of-pearl' }), 'A disc of shell in a narrow gold rim, on a fine chain. Eighteen inches.', { stock: 11 }],
+      ['pearl-solitaire-ring', 'Pearl solitaire ring', 380, 'jewelry', L('pearl-solitaire-ring__1'), metal('Gold', { stone: 'Pearl' }), 'One round pearl, held by four small claws. The only round one we keep.', { stock: 8, ...RING }],
+      ['white-sapphire-line-bracelet', 'White sapphire line bracelet', 690, 'jewelry', L('white-sapphire-line-bracelet__1'), metal('Gold', { stone: 'White sapphire' }), 'A row of tiny sapphires that bends like thread. Closes with a hidden catch.', { stock: 3 }],
     ],
   },
   {
-    name: 'Long Portage Outfitters', ships_from: 'Ely, Minnesota', handling_days: 2, banner: 'fellreach/product__traverse-28-daypack__2',
-    about: 'We guided canoe trips for twenty summers and kept a list of everything that broke.\n\nThis is what didn\'t.',
-    shipping_policy: 'Two days, then the mail plane.', returns_policy: 'A year. Bring it back muddy, we would like to see where it went.',
+    name: 'Fairlea Knit', specialty: 'Cashmere and wool', ships_from: 'Burlington, Vermont', handling_days: 3, banner: 'liseron/category__clothing',
+    about: 'We knit on six old frames in a former creamery, and link every seam by hand.\n\nSend a sweater back with a hole and we will mend it. Most of them come back every few years.',
+    shipping_policy: 'Folded, never rolled. Three days.', returns_policy: 'Within thirty days, unworn. Mending is always free.',
     products: [
-      ['traverse-daypack', 'Traverse 28 daypack', 148, 'packs-bags', ['fellreach/product__traverse-28-daypack__1', 'fellreach/product__traverse-28-daypack__2'], { material: 'Recycled nylon', holds: '28 liters' }, 'One big space, one lid pocket, and a back panel that lets the air through.', { stock: 20 }],
-      ['rolltop-duffel', 'Rolltop duffel', 164, 'packs-bags', ['fellreach/product__rolltop-duffel-40__1'], { material: 'Coated canvas', holds: '40 liters' }, 'Rolls shut against rain and spray. It has been under a waterfall, on purpose.', { stock: 8 }],
-      ['hip-pack', 'Ridgeline hip pack', 46, 'packs-bags', ['fellreach/product__ridgeline-hip-pack__1'], { material: 'Recycled nylon', holds: '3 liters' }, 'Map, knife, chocolate.', { stock: 31 }],
-      ['camp-blanket', 'Wool camp blanket', 132, 'linen-blankets', ['fellreach/product__wool-camp-blanket__1', 'fellreach/product__wool-camp-blanket__2'], { material: 'Wool', care: 'Air it, don\'t wash it' }, 'Warm when it\'s wet, and it shrugs off sparks.', { stock: 12 }],
-      ['camp-mug', 'Enamel camp mug', 18, 'cups-plates', ['fellreach/product__enamel-camp-mug__1'], { material: 'Enameled steel', holds: '14 oz' }, 'Goes on the stove, in the pack and off the dock.', { stock: 75 }],
-      ['ribbed-beanie', 'Ribbed wool beanie', 34, 'layers', ['fellreach/product__fell-ribbed-beanie__1', 'fellreach/product__fell-ribbed-beanie__2'], { material: 'Wool' }, 'Double at the ears, single on top.', { stock: 44 }],
-      ['waxed-cap', 'Waxed field cap', 48, 'layers', ['fellreach/product__corrie-waxed-cap__1'], { material: 'Waxed cotton' }, 'Sheds rain and keeps its shape in a pocket. Rewax it every other spring.', { stock: 0 }],
-      ['grid-fleece', 'Grid fleece hoodie', 118, 'layers', ['fellreach/product__tarn-grid-fleece-hoodie__1', 'fellreach/product__tarn-grid-fleece-hoodie__2'], { material: 'Recycled polyester' }, 'The layer you put on at the car and forget to take off.', { stock: 36, options: ['Size', [['S', 0], ['M', 0], ['L', 0], ['XL', 0]]] }],
+      ['cashmere-crewneck', 'Cashmere crewneck', 360, 'knitwear', L('cashmere-crewneck__2', 'cashmere-crewneck__1'), cloth('Cashmere', 'Hand wash, dry flat'), 'Two-ply cashmere, undyed, in a shape between fitted and not.', { stock: 25, ...XS }],
+      ['ribbed-merino-cardigan', 'Ribbed merino cardigan', 380, 'knitwear', L('ribbed-merino-cardigan__1'), cloth('Merino', 'Hand wash, dry flat'), 'Long, ribbed and heavy, with two pockets that hold their shape. Wear it as a coat in April.', { stock: 15, ...XS }],
+      ['merino-rollneck', 'Merino rollneck', 190, 'knitwear', L('merino-rollneck__1'), cloth('Merino', 'Hand wash, dry flat'), 'Fine enough to go under a shirt. The collar folds once and stands.', { stock: 30, ...XS }],
+      ['cashmere-wrap', 'Cashmere wrap', 260, 'scarves', L('cashmere-wrap-scarf__1').concat('liseron/category__winter-edit'), cloth('Cashmere', 'Hand wash, dry flat'), 'Seventy inches of it, fringed at the ends. A scarf outdoors and a blanket on the train.', { stock: 13 }],
+      ['knit-polo', 'Knit polo', 170, 'knitwear', C('knit-polo__1', 'knit-polo__2'), cloth('Cotton', 'Hand wash, dry flat'), 'A polo that is knitted, not cut, so there is no seam at the shoulder.', { sale: 128, stock: 20, ...XS }],
+      ['waffle-henley', 'Waffle henley', 98, 'knitwear', C('waffle-henley__1'), cloth('Cotton', 'Machine wash, cold'), 'Thick waffle cotton with three buttons. It shrinks a little once and then never again.', { stock: 30, ...XS }],
     ],
   },
   {
-    name: 'Nightjar Press', ships_from: 'Astoria, Oregon', handling_days: 3, banner: 'wrackline/product__salt-marsh-i__2',
-    about: 'One press, one printmaker, one window on the river.\n\nRuns are small because the plates wear out. When a print is gone it is gone.',
-    shipping_policy: 'Rolled in a tube, or flat if it is framed. Three days.', returns_policy: 'Fourteen days, if it comes back the way it left.',
+    name: 'Indigo Row', specialty: 'Denim and workwear', ships_from: 'Lowell, Massachusetts', handling_days: 2, banner: 'cuffwell/post__journal__inside-the-cutting-room',
+    about: 'Denim and work clothes, made in a mill town by people who needed work clothes.',
+    shipping_policy: 'Two days, in brown paper.', returns_policy: 'Within forty-five days, unwashed.',
     products: [
-      ['breakwater-print', 'Breakwater at Dawn', 95, 'prints', ['wrackline/product__breakwater-at-dawn__1'], { material: 'Cotton paper', run: 'Edition of 60' }, 'Four plates and one good morning.', { stock: 23, options: ['Finish', [['Unframed', 0], ['Oak frame', 120], ['Black frame', 120]]] }],
-      ['cormorant-print', 'Cormorant', 65, 'prints', ['wrackline/product__cormorant__1'], { material: 'Cotton paper', run: 'Edition of 100' }, 'He sits on the same piling every day at four.', { stock: 51 }],
-      ['kelp-print', 'Kelp Forest', 110, 'prints', ['wrackline/product__kelp-forest__1'], { material: 'Cotton paper', run: 'Edition of 40' }, 'Printed from pressed kelp, so the lines are the plant\'s own.', { stock: 14 }],
-      ['harbor-print', 'Night Harbor', 95, 'prints', ['wrackline/product__night-harbor__1'], { material: 'Cotton paper', run: 'Edition of 60' }, 'Three blues, and black over all of them.', { sale: 76, stock: 9 }],
-      ['marsh-print', 'Salt Marsh', 140, 'prints', ['wrackline/product__salt-marsh-i__1', 'wrackline/product__salt-marsh-i__2'], { material: 'Cotton paper', run: 'Edition of 30' }, 'Low tide, long grass, no wind.', { stock: 5 }],
-      ['postcards', 'Postcards, set of eight', 16, 'prints', ['wrackline/product__postcards-set-of-eight__1'], { material: 'Card' }, 'Eight of the prints, small enough to mail.', { stock: 130 }],
-      ['cyanotype', 'Seaweed cyanotype', 75, 'prints', ['wrackline/product__seaweed-cyanotype-no-7__1'], { material: 'Cotton paper', run: 'One of one' }, 'Made with sunlight, seaweed and rinse water. There is only this one.', { stock: 1 }],
+      ['selvedge-jeans', 'Straight selvedge jeans', 228, 'trousers-denim', L('straight-leg-selvedge-jeans__1'), cloth('Denim', 'Cold wash, rarely'), 'Fourteen-ounce denim, straight from hip to hem. Stiff for a month and then yours.', { stock: 30, ...sizes('26', '28', '30', '32', '34') }],
+      ['canvas-chore-jacket', 'Canvas chore jacket', 245, 'coats-jackets', C('canvas-chore-jacket__2', 'canvas-chore-jacket__1'), cloth('Canvas', 'Machine wash, cold'), 'Three pockets, five buttons and no lining. In navy.', { stock: 20, ...XS }],
+      ['corduroy-overshirt', 'Corduroy overshirt', 198, 'coats-jackets', C('corduroy-overshirt__1'), cloth('Cotton', 'Machine wash, cold'), 'Wide-wale corduroy in tobacco, with pockets deep enough for a paperback.', { stock: 20, ...XS }],
+      ['chambray-shirt', 'Washed chambray shirt', 138, 'shirts-tees', C('washed-chambray-shirt__1'), cloth('Cotton', 'Machine wash, cold'), 'Washed three times before you get it, so it starts soft.', { stock: 25, ...XS }],
+      ['carpenter-trouser', 'Carpenter trouser', 185, 'trousers-denim', N('double-knee-carpenter-pant__1'), cloth('Canvas', 'Machine wash, cold'), 'Doubled at the knee and cut wide. The loop is real, and holds a hammer.', { stock: 18, ...sizes('28', '30', '32', '34', '36') }],
+      ['twill-overshirt', 'Twill overshirt', 168, 'shirts-tees', C('twill-overshirt__1'), cloth('Cotton', 'Machine wash, cold'), 'A shirt in jacket weight, in a green that goes with everything else you own.', { stock: 20, ...XS }],
     ],
   },
   {
-    name: 'Small Hours Toys', ships_from: 'Brattleboro, Vermont', handling_days: 2, banner: null,
-    about: 'Toys made at a kitchen table after bedtime, by two parents with a lathe.\n\nEverything is sanded, oiled and dropped on the floor a few times to see what happens.',
-    shipping_policy: 'Two days. Tell us at checkout if it is a present and we leave the price out.', returns_policy: 'Thirty days, teeth marks and all.',
+    name: 'Foulard Vane', specialty: 'Printed silk', ships_from: 'Savannah, Georgia', handling_days: 2, banner: 'liseron/product__silk-twill-square__1',
+    about: 'Silk squares, drawn at a kitchen table and printed two towns over. The edges are rolled and sewn by hand, which takes an hour each.',
+    shipping_policy: 'Flat in tissue, within two days.', returns_policy: 'Within thirty days, unworn.',
     products: [
-      ['stacking-tower', 'Rainbow stacking tower', 38, 'toys-games', ['wobbly-wren/product__rainbow-stacking-tower__1', 'wobbly-wren/product__rainbow-stacking-tower__2'], { material: 'Beech', ages: '1 and up' }, 'Seven rings, one peg, any order you like.', { stock: 28 }],
-      ['train-engine', 'Wooden train engine', 24, 'toys-games', ['wobbly-wren/product__wooden-train-engine__1'], { material: 'Beech', ages: '3 and up' }, 'Fits the usual wooden track and pulls more cars than it should.', { stock: 45 }],
-      ['marble-run', 'Marble run', 72, 'toys-games', ['wobbly-wren/product__marble-run-explorer__1', 'wobbly-wren/product__marble-run-explorer__2'], { material: 'Birch', ages: '4 and up' }, 'Fifty-two pieces and no instructions.', { stock: 10 }],
-      ['roly-poly', 'Roly-poly bird', 29, 'toys-games', ['wobbly-wren/product__wobbly-wren-roly-poly__1', 'wobbly-wren/product__wobbly-wren-roly-poly__2'], { material: 'Beech', ages: '6 months and up' }, 'Knock it over. It gets up again.', { stock: 33 }],
-      ['tumble-blocks', 'Tumble blocks', 44, 'toys-games', ['wobbly-wren/product__tumble-blocks__1', 'wobbly-wren/product__tumble-blocks__2'], { material: 'Maple', ages: '1 and up' }, 'Thirty blocks in a cotton bag. Edges rounded by hand.', { sale: 35, stock: 16 }],
-      ['ocean-puzzle', 'Ocean floor puzzle', 32, 'toys-games', ['wobbly-wren/product__ocean-floor-puzzle__1', 'wobbly-wren/product__ocean-floor-puzzle__2'], { material: 'Card', ages: '3 and up' }, 'Forty-eight big pieces, and an octopus that takes all afternoon.', { stock: 0 }],
-      ['stunt-kite', 'Stunt kite', 39, 'toys-games', [], { material: 'Ripstop nylon', ages: '8 and up' }, 'Two lines, two handles, one field. New this week, so the photos are still being taken.', { stock: 18 }],
+      ['silk-twill-square', 'Silk twill square', 145, 'scarves', L('silk-twill-square__1'), cloth('Silk', 'Dry clean'), 'Thirty-five inches of twill, printed with small stars and edged in burgundy.', { stock: 16 }],
     ],
   },
   {
-    name: 'Oda Greenhouse', ships_from: 'Olympia, Washington', handling_days: 3, banner: 'honeywort/product__florists-choice__2', away: { until: '2027-01-11', message: 'The greenhouse is shut while we fix the roof.' },
-    about: 'Plants that have already survived us.\n\nWe grow each one on for at least four months before it is allowed to leave.',
-    shipping_policy: 'Mondays and Tuesdays only, so nothing spends a weekend in a van.', returns_policy: 'If it arrives unhappy, send a photo within three days and we send another.',
+    name: 'Ashlar', specialty: 'Silver, cast by hand', ships_from: 'Santa Fe, New Mexico', handling_days: 4, banner: 'liseron/home__story-2',
+    about: 'One silversmith, one kiln. Each piece is cast, hammered and finished in the same room, and no two take the hammer the same way.',
+    shipping_policy: 'Made to order in four days.', returns_policy: 'Within fourteen days, unworn. Resizing is free once.',
     products: [
-      ['trailing-pothos', 'Trailing pothos', 28, 'vases-plants', ['honeywort/product__trailing-pothos__1'], { light: 'Anything but dark' }, 'It wants very little and grows anyway.', { stock: 12 }],
-      ['olive-tree', 'Young olive tree', 64, 'vases-plants', ['honeywort/product__olive-tree__1'], { light: 'The brightest window you have' }, 'Two feet tall and patient.', { stock: 6 }],
+      ['hammered-cuff', 'Hammered cuff', 260, 'jewelry', L('hammered-cuff__1'), metal('Silver'), 'A band of silver, hammered until it is stiff enough to keep its shape. Open at the back, to fit any wrist.', { stock: 6 }],
+      ['sculpted-ear-cuff', 'Sculpted ear cuff', 120, 'jewelry', L('sculpted-ear-cuff__1'), metal('Silver'), 'Slides on without a piercing. Sold singly, since most people want one.', { stock: 22 }],
+    ],
+  },
+  {
+    name: 'Corrin Vale', specialty: 'Shirts and tees', ships_from: 'Asheville, North Carolina', handling_days: 1, banner: 'cuffwell/category__oxfords',
+    about: 'Shirts, in the cloths we like, in sizes that do not change from one year to the next.',
+    shipping_policy: 'Ordered by noon, gone by five.', returns_policy: 'Within sixty days, washed or not.',
+    products: [
+      ['poplin-shirt', 'Cotton poplin shirt', 148, 'shirts-tees', L('cotton-poplin-shirt__1').concat(C('poplin-shirt__1')), cloth('Cotton', 'Machine wash, warm'), 'White poplin with a collar that stands without a tie.', { stock: 40, ...XS }],
+      ['oxford-shirt', 'Oxford shirt', 128, 'shirts-tees', C('classic-oxford__2', 'classic-oxford__1'), cloth('Cotton', 'Machine wash, warm'), 'Basket-weave cotton with a soft roll to the collar.', { stock: 40, ...XS }],
+      ['stripe-oxford', 'Striped oxford shirt', 128, 'shirts-tees', C('stripe-oxford__1'), cloth('Cotton', 'Machine wash, warm'), 'The same shirt with a blue stripe woven in.', { stock: 30, ...XS }],
+      ['linen-camp-shirt', 'Linen camp shirt', 118, 'shirts-tees', C('linen-camp-shirt__1'), cloth('Linen', 'Machine wash, cold'), 'An open collar, a boxy cut and linen that has already been washed.', { sale: 89, stock: 20, ...XS }],
+      ['linen-button-down', 'Linen button-down', 138, 'shirts-tees', C('linen-button-down__1'), cloth('Linen', 'Machine wash, cold'), 'Pale blue linen, long in the sleeve so you can roll it.', { stock: 20, ...XS }],
+      ['heavy-crew-tee', 'Heavy crew tee', 58, 'shirts-tees', C('heavyweight-crew-tee__2', 'heavyweight-crew-tee__1'), cloth('Cotton', 'Machine wash, warm'), 'Eight-ounce cotton, so white is actually white. The collar does not go wavy.', { stock: 60, ...XS }],
+      ['organic-cotton-tee', 'Organic cotton tee', 48, 'shirts-tees', L('organic-cotton-tee__1'), cloth('Cotton', 'Machine wash, warm'), 'Lighter than the heavy one and cut closer.', { stock: 60, options: ['Color', [['Ecru', 0], ['Black', 0], ['Burgundy', 0]]] }],
+      ['slub-tee', 'Slub tee', 52, 'shirts-tees', C('slub-tee__1'), cloth('Cotton', 'Machine wash, cold'), 'Short and wide, in uneven yarn that gives it some life.', { stock: 30, ...XS }],
+      ['long-sleeve-tee', 'Long-sleeve tee', 68, 'shirts-tees', C('long-sleeve-tee__1'), cloth('Cotton', 'Machine wash, warm'), 'Gray marl with a cuff that stays pushed up.', { stock: 30, ...XS }],
+    ],
+  },
+  {
+    name: 'Lune & Ferrow', specialty: 'Rings and chains', ships_from: 'Providence, Rhode Island', handling_days: 3, banner: 'liseron/post__journal__why-we-only-use-recycled-gold',
+    about: 'Gold, all of it recycled, made in the old jewelry district. We buy back anything we have sold for its weight.',
+    shipping_policy: 'Sized, polished and sent within three days, insured.', returns_policy: 'Within thirty days, unworn. Engraved pieces are yours.',
+    products: [
+      ['oval-signet-ring', 'Oval signet ring', 420, 'jewelry', L('oval-signet-ring__2', 'oval-signet-ring__1'), metal('Gold'), 'A smooth oval face, ready for initials or for nothing at all.', { stock: 12, ...RING }],
+      ['stacking-bands', 'Three stacking bands', 380, 'jewelry', L('stacking-band-trio__1'), metal('Mixed'), 'One plain, one twisted, one set with small stones. They came to live together.', { stock: 8, ...RING }],
+      ['everyday-hoops', 'Everyday hoops', 210, 'jewelry', L('everyday-hoops__1'), metal('Gold'), 'Small, hollow and light. You will forget to take them out.', { stock: 26 }],
+      ['herringbone-chain', 'Herringbone chain', 480, 'jewelry', L('herringbone-chain__1'), metal('Gold'), 'A flat, liquid chain that lies against the skin. Sixteen inches.', { stock: 5 }],
+    ],
+  },
+  {
+    name: 'Tessaly', specialty: 'Evening bags', ships_from: 'Brooklyn, New York', handling_days: 2, banner: 'liseron/product__pleated-evening-clutch__1',
+    about: 'Small bags for late evenings, pleated by hand over a brass frame.',
+    shipping_policy: 'Within two days, by messenger in the city.', returns_policy: 'Within fourteen days, unused.',
+    products: [
+      ['pleated-evening-clutch', 'Pleated evening clutch', 360, 'bags', L('pleated-evening-clutch__1'), cloth('Silk', 'Spot clean'), 'Oyster satin gathered into a frame that closes with a good, loud click. The chain tucks inside.', { stock: 5 }],
     ],
   },
 ];
 
-// What the marketplace sells itself
-export const own = [
-  ['market-tote', 'Roadstead market tote', 24, 'packs-bags', ['wrenfold/product__canvas-market-tote__1'], { material: 'Canvas' }, 'Our own bag, for when you collect from someone nearby. Holds two dinners and a loaf.', { stock: 150 }],
-  ['ribbed-vase', 'Ribbed glass vase', 36, 'vases-plants', ['honeywort/product__ribbed-vase__1'], { material: 'Glass' }, 'The one vase we keep in stock ourselves, because every seller\'s flowers seem to fit it.', { stock: 40 }],
-];
+export const own = [];
 
 export const pages = [
-  ['about-roadstead', 'About Roadstead', null, '<p>A roadstead is the sheltered water outside a harbor where ships wait at anchor, each flying its own flag. It seemed like the right name for a shop made of shops.</p><h2>Who sells here</h2><p>Independent makers and small stores. Each one applies, and we read every application. They set their own prices, write their own listings and pack their own parcels.</p><h2>What we do</h2><p>We run the place: the search, the cart, the checkout and the payments. When something goes wrong between you and a seller, we step in.</p><h2>The flags</h2><p>Every shop gets a flag drawn from its name. You will see it beside everything the shop sells, so you always know whose hands it came from.</p>'],
-  ['buying-here', 'How buying works', null, '<h2>One cart, several parcels</h2><p>You can buy from as many sellers as you like in one order. You pay once. Each seller then ships their own part, so an order from three shops arrives as three parcels, each with its own tracking number.</p><h2>Shipping</h2><p>You choose shipping once, at checkout, and it covers every parcel in the order.</p><h2>Returns</h2><p>Each shop has its own returns policy, shown on its products and on its page. Start with the seller. If you can\'t agree, write to us and we will sort it out.</p><h2>Questions</h2><p>Every product has an Ask the seller link. The answer comes to your email.</p>'],
+  ['about-esplanade', 'About Esplanade', null, '<p>Esplanade is a row of small shops that share a front door. Each one designs, makes and sends its own pieces, and you pay for all of them at once.</p><h2>Who sells here</h2><p>People who make things, or who know the people who do. Every shop applies, and we read every application.</p><h2>What we do</h2><p>We look after the search, the bag, the checkout and the payment. The shops do the rest.</p>'],
+  ['buying-on-esplanade', 'How buying works', null, '<h2>One bag, several parcels</h2><p>Buy from as many shops as you like in one order. Each shop sends its own part, with its own tracking number.</p><h2>Shipping</h2><p>You choose shipping once, at checkout, and it covers every parcel in the order.</p><h2>Returns</h2><p>Each shop has its own returns policy, shown on its pieces and on its page. Start with the shop, and write to us if you get stuck.</p>'],
+];
+
+const to = (path, name, items) => ({ ...(path.startsWith('/categories/') ? { type: 'category', value: path.slice(12) } : { type: 'url', value: path }), name, ...(items ? { items } : {}) });
+const column = (name, items) => ({ type: 'heading', name, items });
+const shop = [['new-arrivals', 'New'], ['clothing', 'Clothing', departments.filter((d) => d[2] === 'clothing')], ['shoes', 'Shoes'], ['bags', 'Bags'], ['jewelry', 'Jewelry'], ['scarves', 'Scarves']];
+export const menus = [
+  { id: 'main_menu', name: 'Main menu', items: [...shop.map(([slug, name, parts]) => to(`/categories/${slug}`, name, parts?.map(([s, n]) => to(`/categories/${s}`, n)))), to('/categories/sellers', 'Shops')] },
+  { id: 'footer_menu', name: 'Footer menu', items: [
+    column('Shop', shop.map(([slug, name]) => to(`/categories/${slug}`, name))),
+    column('Help', [to('/pages/buying-on-esplanade', 'How buying works'), to('/pages/contact', 'Contact'), to('/account', 'Your orders')]),
+    column('Esplanade', [to('/pages/about-esplanade', 'About'), to('/categories/sellers', 'All shops'), to('/pages/sell', 'Open a shop')]),
+  ] },
 ];

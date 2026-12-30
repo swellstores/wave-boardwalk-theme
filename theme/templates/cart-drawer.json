@@ -5,7 +5,7 @@
       "id": "head",
       "type": "cart_drawer_head",
       "props": {
-        "count": "show"
+        "count": "hide"
       }
     },
     {
@@ -26,8 +26,7 @@
       "type": "cart_summary",
       "props": {
         "cart": "current",
-        "show_note": "hide",
-        "note": "Shipping for every parcel is worked out at checkout."
+        "show_note": "hide"
       }
     }
   ]

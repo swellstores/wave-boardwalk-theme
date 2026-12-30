@@ -7,28 +7,28 @@
       "props": {
         "products": {
           "from": "search",
-          "limit": 40
+          "limit": 36
         },
-        "columns": "5",
-        "show_filters": "show",
+        "columns": "4",
+        "show_filters": "beside",
         "show_sort": "show",
         "show_seller": "show",
         "sellers": {}
       }
     },
     {
-      "id": "popular",
+      "id": "new",
       "type": "market_grid",
       "props": {
-        "heading": "Selling now",
+        "heading": "New this week",
         "link_label": "All products",
-        "link_href": "/products",
+        "link_href": "/products?sort=newest",
         "products": {
           "from": "all",
-          "sort": "best_selling",
-          "limit": 6
+          "sort": "newest",
+          "limit": 4
         },
-        "columns": "6",
+        "columns": "4",
         "sellers": {}
       }
     }

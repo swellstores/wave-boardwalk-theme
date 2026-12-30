@@ -7,7 +7,14 @@
       "props": {
         "collection": "current",
         "seller": {},
-        "directory_href": "/categories/sellers"
+        "directory_href": "/categories/sellers",
+        "products": {
+          "from": "collection",
+          "collection": "current",
+          "sort": "newest",
+          "limit": 12
+        },
+        "ask_label": "Ask a question"
       }
     },
     {
@@ -17,14 +24,15 @@
         "products": {
           "from": "collection",
           "collection": "current",
-          "limit": 40
+          "limit": 47
         },
-        "columns": "5",
-        "show_filters": "show",
+        "columns": "4",
+        "show_filters": "on one line",
         "show_sort": "show",
         "show_seller": "hide",
         "sellers": {},
-        "empty_text": "Nothing for sale from this shop right now."
+        "empty_text": "Nothing for sale from this shop right now.",
+        "large_photo": "show"
       }
     },
     {

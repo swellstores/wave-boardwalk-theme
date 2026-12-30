@@ -1,6 +1,6 @@
 import { Container, Heading, sectionColours } from 'ui-kit';
 
-// What happens, one step after another, as a ruled row. For the selling page (apply, set up, list, ship) and for
+// What happens, one step after another, in columns. For the selling page (apply, set up, list, ship) and for
 // telling shoppers how buying from several sellers goes.
 export const schema = {
   label: 'Steps',
@@ -22,19 +22,12 @@ export const schema = {
 } as const;
 
 export const styles = `
-& .fl-steps { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--uk-color-ink); }
-& .fl-steps > li { padding: 18px 28px 4px 0; }
-& .fl-steps > li + li { padding-inline-start: 28px; border-inline-start: 1px solid var(--uk-color-line-strong); }
-& .fl-steps b { display: block; font: 800 44px/1 var(--uk-font-heading); }
-& .fl-steps .uk-heading { margin: 10px 0 6px; }
-& .fl-steps p { margin: 0; max-width: 380px; white-space: pre-line; }
-@media (max-width: 860px) {
-  & .fl-steps { grid-template-columns: minmax(0, 1fr); }
-  & .fl-steps > li, & .fl-steps > li + li { display: grid; grid-template-columns: 44px minmax(0, 1fr); padding: 16px 0; border: 0; border-bottom: 1px solid var(--uk-color-line-strong); }
-  & .fl-steps b { grid-row: span 2; font-size: 34px; }
-  & .fl-steps .uk-heading { margin: 4px 0; }
-  & .fl-steps:not(:has(b)) > li { grid-template-columns: minmax(0, 1fr); }
-}
+& .fl-steps { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+& .fl-steps > li { padding: 14px 24px 0 0; border-top: 1px solid var(--uk-color-ink); }
+& .fl-steps b { display: block; margin-bottom: 44px; font-weight: 400; color: var(--uk-color-text-muted); font-variant-numeric: tabular-nums; }
+& .fl-steps .uk-heading { margin: 0 0 6px; font: 500 15px/1.5 var(--uk-font-body); letter-spacing: 0; }
+& .fl-steps p { margin: 0; max-width: 38ch; white-space: pre-line; }
+@media (max-width: 860px) { & .fl-steps { grid-template-columns: minmax(0, 1fr); gap: 28px; } & .fl-steps b { margin-bottom: 12px; } }
 `;
 
 type Props = { heading?: string; steps?: { title?: string; text?: string }[]; numbers?: string; background_colour?: string; text_colour?: string };
@@ -45,7 +38,7 @@ export default function HowItGoes({ heading, steps, numbers, ...colours }: Props
   return (
     <section style={{ padding: 'var(--uk-section-md) 0', ...sectionColours(colours) }}>
       <Container>
-        {heading ? <Heading level={2} size="lg">{heading}</Heading> : null}
+        {heading ? <div style={{ marginBottom: 24 }}><Heading level={2} size="lg">{heading}</Heading></div> : null}
         <ol className="fl-steps" style={{ '--n': list.length } as Record<string, number>}>
           {list.map((s, i) => (
             <li key={i}>

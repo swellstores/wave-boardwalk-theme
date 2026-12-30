@@ -16,7 +16,7 @@
         "area_href": "/seller",
         "terms_heading": "What it costs",
         "sell": {},
-        "sellers": {}
+        "sale": "100"
       }
     },
     {
@@ -36,7 +36,7 @@
           },
           {
             "title": "List your products",
-            "text": "Add them one by one, or bring them all in from a spreadsheet. Your shop gets its own page and its own flag."
+            "text": "Add them one by one, or bring them all in from a spreadsheet. Your shop gets a page of its own."
           },
           {
             "title": "Ship and get paid",

@@ -8,8 +8,7 @@
           "id": "sticky_header",
           "label": "Keep the header in view while scrolling",
           "type": "toggle",
-          "default": true,
-          "description": "On a phone, the search box and the cart stay in view."
+          "default": true
         }
       ]
     },
@@ -20,7 +19,7 @@
       "fields": [
         {
           "id": "card_seller",
-          "label": "Seller's flag and name",
+          "label": "Shop's name",
           "type": "toggle",
           "default": true
         },
@@ -28,7 +27,7 @@
           "id": "card_quick_add",
           "label": "Add button",
           "type": "toggle",
-          "default": true,
+          "default": false,
           "description": "Adds a product straight from its card. A product with versions gets an Options link instead."
         },
         {
@@ -39,7 +38,7 @@
           "options": [
             {
               "value": "cover",
-              "label": "Fill the square"
+              "label": "Crop to one shape"
             },
             {
               "value": "contain",
