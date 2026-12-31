@@ -28,13 +28,14 @@
         "some",
         "lots"
       ],
-      "best_for": "Marketplaces where independent shops sell, ship and get paid"
+      "best_for": "Marketplaces where independent shops sell, ship and get paid",
+      "demo_url": "https://esplanade-demo--tjtzwfca--preview.swell.store/__demo"
     },
     "apps": [
       {
         "id": "seller_desk",
         "required": true,
-        "min_version": "1.0.0",
+        "min_version": "1.0.2",
         "why": "Sellers and their shops, who sells each product, applications to sell, the seller area, and paying sellers through Stripe"
       }
     ]

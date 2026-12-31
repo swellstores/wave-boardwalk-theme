@@ -66,9 +66,10 @@ const upload = (id) => once('files', id, async () => {
   return { id: f.id, url: f.url, content_type: f.content_type, length: f.length, md5: f.md5, filename: f.filename, ...sizeOf(bytes) };
 });
 
-const ATTRIBUTES = { material: ['Material', true], metal: ['Metal', true], stone: ['Stone', true] };
+// Seller Desk makes sold_by when it approves a seller; the demo's sellers skip that
+const ATTRIBUTES = { material: ['Material', true], metal: ['Metal', true], stone: ['Stone', true], sold_by: ['Sold by', true] };
 const existing = new Set((await api('get', '/attributes?limit=200&fields=id')).results.map((a) => a.id));
-await each(Object.entries(ATTRIBUTES), 4, ([id, [name, filterable]]) => once('attributes', id, async () => existing.has(id) ? null : (await api('post', '/attributes', { id, name, type: 'short_text', visible: true, filterable: Boolean(filterable) })).id));
+await each(Object.entries(ATTRIBUTES), 4, ([id, [name, filterable]]) => once('attributes', id, async () => existing.has(id) ? null : (await api('post', '/attributes', { id, name, type: 'short_text', visible: true, filterable: Boolean(filterable), searchable: id === 'sold_by' })).id));
 
 const photos = new Set([...catalog.sellers.flatMap((s) => [s.banner, ...s.products.flatMap((p) => p[4])]), ...catalog.own.flatMap((p) => p[4]), ...Object.values(catalog.departmentPhotos)].filter(Boolean));
 await each([...photos], 5, upload);
@@ -81,8 +82,9 @@ for (const [sort, [slug, name, parent, description]] of catalog.departments.entr
   })).id);
 }
 
-const sellersRoot = (await api('get', '/categories?where[slug]=sellers&fields=id&limit=1')).results[0]?.id;
-if (!sellersRoot) throw new Error('Seller Desk has not made its Sellers category yet');
+// Seller Desk makes this category when the first shop opens; on a new store it is made here the same way
+const sellersRoot = (await api('get', '/categories?where[slug]=sellers&fields=id&limit=1')).results[0]?.id
+  ?? (await api('post', '/categories', { name: 'Sellers', slug: 'sellers', active: true, navigation: false, theme_template: 'sellers', $app: { seller_desk: { sellers_root: true } } })).id;
 await api('put', `/categories/${sellersRoot}`, { name: 'Shops' }); // the menu's word for it
 for (const s of [...catalog.sellers].reverse()) {
   const slug = s.name.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
