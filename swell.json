@@ -2,7 +2,7 @@
   "id": "boardwalk",
   "name": "Boardwalk",
   "type": "theme",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A theme for marketplaces: many sellers, one cart, one checkout",
   "support_email": "support@swell.is",
   "documentation_url": "https://developers.swell.is/app-guides/wave",
