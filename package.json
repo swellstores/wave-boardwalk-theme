@@ -3,6 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "devDependencies": {
-    "@swell/wave-theme-core": "^1.7.9"
+    "@swell/wave-theme-core": "^1.9.0"
   }
 }
